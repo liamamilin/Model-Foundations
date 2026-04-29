@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Chapter 9 — Context Window and Working State – Volume I — Model Foundations</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-10.html" rel="next">
+<link href="./chapter-08.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-09.html">Part III — Context and Working State</a></li><li class="breadcrumb-item"><a href="./chapter-09.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume I — Model Foundations</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — What an LLM Is</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Language Models as Predictive Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Tokens, Text, and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Probability, Generation, and Sampling Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — What LLMs Are Not</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Training and Formation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Pretraining and Pattern Formation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Latent Knowledge and Generalization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Post-Training and Alignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Instruction Following as Learned Behavior</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Context and Working State</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Context Sensitivity and Contamination</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Capabilities and Limits</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Language Understanding and Generation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Reasoning-Like Behavior</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Generalization, Transfer, and Interface Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Hallucination and Weak Grounding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Inconsistency, Drift, and Capability Illusion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Models as System Components</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — The Model Is Not the System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — From Model Capability to System Capability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#thesis" id="toc-thesis" class="nav-link active" data-scroll-target="#thesis"><span class="header-section-number">10.1</span> Thesis</a></li>
+  <li><a href="#what-the-context-window-is" id="toc-what-the-context-window-is" class="nav-link" data-scroll-target="#what-the-context-window-is"><span class="header-section-number">10.2</span> What the Context Window Is</a>
+  <ul class="collapse">
+  <li><a href="#context-is-not-training-data" id="toc-context-is-not-training-data" class="nav-link" data-scroll-target="#context-is-not-training-data"><span class="header-section-number">10.2.1</span> Context Is Not Training Data</a></li>
+  </ul></li>
+  <li><a href="#the-context-window-as-working-state" id="toc-the-context-window-as-working-state" class="nav-link" data-scroll-target="#the-context-window-as-working-state"><span class="header-section-number">10.3</span> The Context Window as Working State</a></li>
+  <li><a href="#how-attention-uses-the-context-window" id="toc-how-attention-uses-the-context-window" class="nav-link" data-scroll-target="#how-attention-uses-the-context-window"><span class="header-section-number">10.4</span> How Attention Uses the Context Window</a>
+  <ul class="collapse">
+  <li><a href="#multi-head-attention" id="toc-multi-head-attention" class="nav-link" data-scroll-target="#multi-head-attention"><span class="header-section-number">10.4.1</span> Multi-Head Attention</a></li>
+  </ul></li>
+  <li><a href="#the-limits-of-attention" id="toc-the-limits-of-attention" class="nav-link" data-scroll-target="#the-limits-of-attention"><span class="header-section-number">10.5</span> The Limits of Attention</a>
+  <ul class="collapse">
+  <li><a href="#recency-bias" id="toc-recency-bias" class="nav-link" data-scroll-target="#recency-bias"><span class="header-section-number">10.5.1</span> Recency Bias</a></li>
+  <li><a href="#the-lost-in-the-middle-problem" id="toc-the-lost-in-the-middle-problem" class="nav-link" data-scroll-target="#the-lost-in-the-middle-problem"><span class="header-section-number">10.5.2</span> The “Lost in the Middle” Problem</a></li>
+  <li><a href="#position-encoding" id="toc-position-encoding" class="nav-link" data-scroll-target="#position-encoding"><span class="header-section-number">10.5.3</span> Position Encoding</a></li>
+  </ul></li>
+  <li><a href="#extended-context-windows" id="toc-extended-context-windows" class="nav-link" data-scroll-target="#extended-context-windows"><span class="header-section-number">10.6</span> Extended Context Windows</a>
+  <ul class="collapse">
+  <li><a href="#rope-rotary-position-embedding" id="toc-rope-rotary-position-embedding" class="nav-link" data-scroll-target="#rope-rotary-position-embedding"><span class="header-section-number">10.6.1</span> RoPE (Rotary Position Embedding)</a></li>
+  <li><a href="#alibi-attention-with-linear-biases" id="toc-alibi-attention-with-linear-biases" class="nav-link" data-scroll-target="#alibi-attention-with-linear-biases"><span class="header-section-number">10.6.2</span> ALiBi (Attention with Linear Biases)</a></li>
+  <li><a href="#sliding-window-attention" id="toc-sliding-window-attention" class="nav-link" data-scroll-target="#sliding-window-attention"><span class="header-section-number">10.6.3</span> Sliding Window Attention</a></li>
+  <li><a href="#sparse-and-mixture-of-experts-attention" id="toc-sparse-and-mixture-of-experts-attention" class="nav-link" data-scroll-target="#sparse-and-mixture-of-experts-attention"><span class="header-section-number">10.6.4</span> Sparse and Mixture-of-Experts Attention</a></li>
+  </ul></li>
+  <li><a href="#the-gap-between-theoretical-and-effective-context-length" id="toc-the-gap-between-theoretical-and-effective-context-length" class="nav-link" data-scroll-target="#the-gap-between-theoretical-and-effective-context-length"><span class="header-section-number">10.7</span> The Gap Between Theoretical and Effective Context Length</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">10.8</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-09.html">Part III — Context and Working State</a></li><li class="breadcrumb-item"><a href="./chapter-09.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="thesis" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="thesis"><span class="header-section-number">10.1</span> Thesis</h2>
+<p>The context window is the set of tokens the model can attend to when predicting the next token. It functions as a temporary working state — analogous to RAM — not as a permanent store of information. Understanding what the context window is, how attention mechanisms operate within it, and where its limits lie is essential to understanding almost everything an LLM does.</p>
+</section>
+<section id="what-the-context-window-is" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="what-the-context-window-is"><span class="header-section-number">10.2</span> What the Context Window Is</h2>
+<p>When an LLM predicts the next token, it does not have access to all tokens that have ever been processed. It has access only to a bounded set of recent tokens — the context window. This window is the model’s complete operational field of view at any given moment.</p>
+<p>If the model receives the prompt:</p>
+<blockquote class="blockquote">
+<p>The capital of France is</p>
+</blockquote>
+<p>it processes the tokens <code>The</code>, <code>capital</code>, <code>of</code>, <code>France</code>, <code>is</code> as its context, and uses them to predict the next token — ideally <code>Paris</code>. The context window in this case is trivial: five tokens. In practice, context windows are much larger, typically ranging from 4,096 tokens (roughly 3,000 words) to over 128,000 tokens (roughly 96,000 words) in modern models.</p>
+<p>Every prediction the model makes depends on the contents of this window. If a piece of information is not in the context window, the model cannot see it. That is a hard constraint, not a performance issue.</p>
+<section id="context-is-not-training-data" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="context-is-not-training-data"><span class="header-section-number">10.2.1</span> Context Is Not Training Data</h3>
+<p>A common confusion is to conflate context with training data. They are fundamentally different in kind.</p>
+<ul>
+<li><p><strong>Training data</strong> is the corpus — often trillions of tokens — on which the model’s weights were learned. The model has no direct access to this data at inference time. It has, through the training process, encoded statistical patterns from it into its parameters.</p></li>
+<li><p><strong>Context</strong> is the text provided at inference time — the prompt, the instructions, the conversation history, the retrieved documents — that the model uses as the immediate basis for its next prediction.</p></li>
+</ul>
+<p>The training data determines what the model <em>knows</em> in a broad, statistical sense: the patterns it has internalized about language, facts, reasoning, and style. The context determines what the model <em>attends to</em> in the moment. When you provide a fact in the context — say, a paragraph about a recent event — the model does not retrieve that fact from its parameters in the same way a database retrieves a record. It processes the tokens of that paragraph and uses their influence, via the attention mechanism, to shape its next prediction.</p>
+<p>This distinction is critical. A model cannot “remember” something from training data in the way a person recalls a memory. It can only produce output that is consistent with the statistical patterns encoded in its weights, conditioned on the context. And if a fact is present in the context, the model can — and often will — use it, even if that fact contradicts what it learned during training.</p>
+</section>
+</section>
+<section id="the-context-window-as-working-state" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="the-context-window-as-working-state"><span class="header-section-number">10.3</span> The Context Window as Working State</h2>
+<p>The most useful analogy for the context window is <strong>RAM</strong> (random-access memory) in a computer.</p>
+<p>A computer’s RAM holds the current working state: the open application, the document being edited, the browser tabs currently visible. RAM is fast, directly addressable by the processor, and essential for computation. But it is volatile: when the power is turned off, everything in RAM is lost. Permanent storage — the hard drive or SSD — persists across power cycles.</p>
+<p>The context window is like RAM. It holds the information the model is actively “working with” — the tokens it is attending to right now. This information shapes every prediction. But the context window is volatile: when a new prediction sequence begins, the previous context is gone. The model retains no trace of it (unless that content is included again in the new context).</p>
+<p>The model’s weights are like the hard drive. They persist. They store the patterns learned from training data. But they are not directly writable at inference time. The model cannot “learn” new facts by being told them in context — not in the sense of updating its weights. It can only use those facts while they remain in the context window.</p>
+<p>This analogy explains several important behaviors:</p>
+<ul>
+<li><p><strong>Recency matters.</strong> Information near the end of the context window is more likely to influence predictions than information near the beginning, because attention mechanisms (discussed below) often favor nearby tokens.</p></li>
+<li><p><strong>Capacity is finite.</strong> Once the context window fills up — because the conversation has gone on too long, or too many documents have been inserted — older tokens are either dropped or become effectively invisible.</p></li>
+<li><p><strong>No persistence across turns.</strong> If you close a chat session and start a new one, the model starts with a blank context. Any information provided in the previous session is gone unless provided again.</p></li>
+</ul>
+</section>
+<section id="how-attention-uses-the-context-window" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="how-attention-uses-the-context-window"><span class="header-section-number">10.4</span> How Attention Uses the Context Window</h2>
+<p>The mechanism that lets a model use the context window is the <strong>attention operation</strong>, introduced in the Transformer architecture and refined in every LLM since. Attention determines, for each position in the sequence, how much to “attend to” each other position.</p>
+<p>At a high level, when the model processes the <code>n</code>-th token, it computes a weighted combination of all tokens in the context window (or, in a causal model, all previous tokens). The weights — called <em>attention scores</em> — are learned during training. They determine which tokens are most relevant for predicting the next token.</p>
+<p>Consider the sentence:</p>
+<blockquote class="blockquote">
+<p>The cat sat on the mat, and the dog sat on the</p>
+</blockquote>
+<p>When predicting the token after “on the,” the attention mechanism should assign high weight to “dog” (the subject of the current clause) and some weight to “cat” (for parallelism), but relatively little weight to “the” or “and” (function words). The model learns these patterns during training: it discovers that when predicting the object of a preposition, the noun phrase immediately preceding the verb is highly informative.</p>
+<p>This is implemented through three learned projections — <strong>Query</strong>, <strong>Key</strong>, and <strong>Value</strong> — computed from each token’s embedding. For each position, the Query vector is compared against the Key vectors of all tokens in the context (via a dot product). The resulting similarity scores are normalized using a softmax function, producing attention weights. The output for each position is a weighted sum of the Value vectors of all attended tokens.</p>
+<p>This mechanism is the source of the context window’s power and its limitations.</p>
+<section id="multi-head-attention" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="multi-head-attention"><span class="header-section-number">10.4.1</span> Multi-Head Attention</h3>
+<p>In practice, models do not use a single attention operation. They use <strong>multi-head attention</strong>: multiple independent attention operations running in parallel, each with its own learned Query, Key, and Value projections. Each head can learn to attend to different kinds of patterns.</p>
+<p>One head might specialize in syntactic relationships (attending from a verb to its subject). Another might specialize in coreference (attending from a pronoun to its antecedent). A third might attend to positional cues (the token three positions back). The outputs of all heads are concatenated and projected back to the model’s hidden dimension.</p>
+<p>Multi-head attention allows the model to simultaneously capture multiple types of relevance across the context window.</p>
+</section>
+</section>
+<section id="the-limits-of-attention" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="the-limits-of-attention"><span class="header-section-number">10.5</span> The Limits of Attention</h2>
+<p>The attention mechanism, powerful as it is, imposes structural limits on how effectively a model can use its context window.</p>
+<section id="recency-bias" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="recency-bias"><span class="header-section-number">10.5.1</span> Recency Bias</h3>
+<p>All else being equal, tokens near the end of the context window tend to receive higher attention weights than tokens near the beginning. This is partly an artifact of position encoding (discussed below) and partly a consequence of the statistical properties of language: in most sequences, the most relevant information for predicting the next token is nearby.</p>
+<p>This creates a <strong>recency bias</strong>: the model is better at using information provided recently than information provided earlier in the context. In a long conversation, the model is more likely to follow instructions from the most recent user message than from a system prompt given many turns ago.</p>
+</section>
+<section id="the-lost-in-the-middle-problem" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="the-lost-in-the-middle-problem"><span class="header-section-number">10.5.2</span> The “Lost in the Middle” Problem</h3>
+<p>A particularly well-documented failure pattern is the <strong>lost in the middle</strong> problem. When relevant information is placed in the middle of a long context window — neither at the beginning nor the end — the model is significantly less likely to use it effectively.</p>
+<p>This has been demonstrated in controlled studies: when a document containing a crucial fact is placed in the middle of a set of ten documents, the model’s accuracy in answering questions about that fact drops substantially compared to when the same document is placed first or last. The effect becomes more pronounced as the context window grows longer.</p>
+</section>
+<section id="position-encoding" class="level3" data-number="10.5.3">
+<h3 data-number="10.5.3" class="anchored" data-anchor-id="position-encoding"><span class="header-section-number">10.5.3</span> Position Encoding</h3>
+<p>Attention as described above is invariant to position: the operation that computes the dot product between Query and Key vectors has no inherent notion of which token is where. To give the model positional information, position encodings are added to token embeddings.</p>
+<p>The original Transformer used sinusoidal position encodings (fixed functions of position). Modern models use learned position embeddings or relative position encodings (which encode the distance between tokens rather than their absolute positions). The choice of position encoding affects how well the model can handle long contexts, as discussed below.</p>
+</section>
+</section>
+<section id="extended-context-windows" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="extended-context-windows"><span class="header-section-number">10.6</span> Extended Context Windows</h2>
+<p>As models have grown more capable, there has been strong pressure to support longer context windows. A longer context means the model can process entire books, lengthy codebases, hours of conversation, or large document collections in a single pass. Every major model provider now offers context windows of 32K, 128K, or even millions of tokens.</p>
+<p>Achieving these lengths requires overcoming fundamental limitations of the standard attention mechanism, which has <strong>quadratic complexity</strong> in the context length: computing attention over N tokens requires O(N²) operations and O(N²) memory. For a 128K-token context, this is approximately 16 billion attention computations per layer.</p>
+<p>Several techniques have been developed to extend context windows.</p>
+<section id="rope-rotary-position-embedding" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="rope-rotary-position-embedding"><span class="header-section-number">10.6.1</span> RoPE (Rotary Position Embedding)</h3>
+<p><strong>Rotary Position Embedding (RoPE)</strong> is a position encoding scheme that represents position as a rotation in the embedding space. Rather than adding a positional vector to each token’s embedding, RoPE rotates the Query and Key vectors by an angle that depends on position. The dot product between a Query at position i and a Key at position j then naturally encodes their relative distance.</p>
+<p>RoPE has a useful property: it can be <strong>extrapolated</strong> to positions beyond those seen during training. This allows models to be deployed with longer context windows than they were trained on, through techniques like <em>position interpolation</em> — rescaling the rotation frequencies to cover more positions with the same angular range. Many models that advertise million-token context windows use some form of RoPE extension.</p>
+</section>
+<section id="alibi-attention-with-linear-biases" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="alibi-attention-with-linear-biases"><span class="header-section-number">10.6.2</span> ALiBi (Attention with Linear Biases)</h3>
+<p><strong>ALiBi</strong> takes a different approach. Rather than encoding position into the embeddings at all, it adds a bias to the attention scores that depends on the distance between tokens. Specifically, a penalty is added to the attention score for attending to a token at position j from position i, proportional to -(i - j). The penalty grows linearly with distance.</p>
+<p>This has the effect of “discouraging” the model from attending to distant tokens, which encourages locality. The bias is pre-defined, not learned. The advantage is simplicity and the ability to extrapolate to arbitrary context lengths: the bias continues to grow linearly regardless of how far apart tokens are.</p>
+</section>
+<section id="sliding-window-attention" class="level3" data-number="10.6.3">
+<h3 data-number="10.6.3" class="anchored" data-anchor-id="sliding-window-attention"><span class="header-section-number">10.6.3</span> Sliding Window Attention</h3>
+<p><strong>Sliding window attention</strong> limits each token to attend only to a fixed-size window of nearby tokens (say, 4,096 tokens in each direction). This makes attention complexity O(N × W) rather than O(N²), where W is the window size.</p>
+<p>The trade-off is that information cannot travel directly between distant positions; it must propagate through intermediate tokens. In practice, information can still flow across long distances through a chain of intermediate tokens, but the path is indirect and may dilute the signal. Sliding window approaches are common in efficient deployment scenarios.</p>
+</section>
+<section id="sparse-and-mixture-of-experts-attention" class="level3" data-number="10.6.4">
+<h3 data-number="10.6.4" class="anchored" data-anchor-id="sparse-and-mixture-of-experts-attention"><span class="header-section-number">10.6.4</span> Sparse and Mixture-of-Experts Attention</h3>
+<p>Other approaches include <strong>sparse attention</strong> (where each token only attends to a subset of positions, chosen based on learned or heuristic patterns) and <strong>mixture-of-experts attention</strong> (where different attention heads specialize in different ranges or patterns). These are more common in research than in production at the time of writing.</p>
+</section>
+</section>
+<section id="the-gap-between-theoretical-and-effective-context-length" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="the-gap-between-theoretical-and-effective-context-length"><span class="header-section-number">10.7</span> The Gap Between Theoretical and Effective Context Length</h2>
+<p>A model’s advertised context length (the maximum number of tokens it can accept in a single forward pass) is rarely the same as its <strong>effective context length</strong> (the length at which it can actually use information from anywhere in that window).</p>
+<p>Several factors contribute to this gap:</p>
+<ul>
+<li><p><strong>Attention dilution.</strong> As context grows, the attention weights must be distributed over more tokens. A relevant fact buried among many irrelevant tokens receives less attention mass, even if the attention mechanism is working correctly.</p></li>
+<li><p><strong>Position encoding degradation.</strong> For position encodings that extrapolate poorly, the positional signal for very distant tokens may become noisy or ambiguous.</p></li>
+<li><p><strong>Cumulative statistical drift.</strong> As the model processes more tokens, the hidden representations accumulate patterns from all of them. Subtle biases and errors compound, making the model’s state noisier at long ranges.</p></li>
+<li><p><strong>Training distribution mismatch.</strong> Most models are trained on sequences much shorter than their maximum context length. As a result, the attention patterns for very long-range dependencies are less well-learned.</p></li>
+</ul>
+<p>Empirical studies suggest that for many models, the effective context length is substantially shorter than the advertised maximum — often by a factor of two or more. A model with a 128K-token context window may show degraded performance for information in the middle or far end of that window, especially for tasks that require precise factual recall.</p>
+<p>This gap is actively narrowing with improved architectures and training techniques, but it has not been eliminated.</p>
+</section>
+<section id="summary" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">10.8</span> Summary</h2>
+<ul>
+<li>The context window is the set of tokens the model can see when predicting the next token. It is provided at inference time, distinct from the training data.</li>
+<li>The context window functions like RAM — a volatile, limited-capacity working state — not like a hard drive.</li>
+<li>The attention mechanism determines which parts of the context are most influential for each prediction. Multi-head attention allows the model to capture different types of relevance simultaneously.</li>
+<li>Attention has inherent biases: recency bias, position-dependent attention, and the “lost in the middle” problem.</li>
+<li>Extended context windows require techniques like RoPE, ALiBi, and sliding window attention, each with trade-offs between capability and efficiency.</li>
+<li>Advertised context length and effective context length are not the same. The effective length at which a model can reliably use information is often substantially shorter.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-08.html" class="pagination-link" aria-label="Chapter 8 — Instruction Following as Learned Behavior">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Instruction Following as Learned Behavior</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-10.html" class="pagination-link" aria-label="Chapter 10 — Context Is Not Memory">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

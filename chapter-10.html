@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Chapter 10 — Context Is Not Memory – Volume I — Model Foundations</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-11.html" rel="next">
+<link href="./chapter-09.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-09.html">Part III — Context and Working State</a></li><li class="breadcrumb-item"><a href="./chapter-10.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume I — Model Foundations</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — What an LLM Is</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Language Models as Predictive Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Tokens, Text, and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Probability, Generation, and Sampling Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — What LLMs Are Not</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Training and Formation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Pretraining and Pattern Formation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Latent Knowledge and Generalization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Post-Training and Alignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Instruction Following as Learned Behavior</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Context and Working State</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Context Sensitivity and Contamination</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Capabilities and Limits</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Language Understanding and Generation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Reasoning-Like Behavior</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Generalization, Transfer, and Interface Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Hallucination and Weak Grounding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Inconsistency, Drift, and Capability Illusion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Models as System Components</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — The Model Is Not the System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — From Model Capability to System Capability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#thesis" id="toc-thesis" class="nav-link active" data-scroll-target="#thesis"><span class="header-section-number">11.1</span> Thesis</a></li>
+  <li><a href="#why-context-is-not-persistent-memory" id="toc-why-context-is-not-persistent-memory" class="nav-link" data-scroll-target="#why-context-is-not-persistent-memory"><span class="header-section-number">11.2</span> Why Context Is Not Persistent Memory</a></li>
+  <li><a href="#how-context-window-persistence-works" id="toc-how-context-window-persistence-works" class="nav-link" data-scroll-target="#how-context-window-persistence-works"><span class="header-section-number">11.3</span> How Context Window Persistence Works</a>
+  <ul class="collapse">
+  <li><a href="#the-forgetting-problem" id="toc-the-forgetting-problem" class="nav-link" data-scroll-target="#the-forgetting-problem"><span class="header-section-number">11.3.1</span> The Forgetting Problem</a></li>
+  </ul></li>
+  <li><a href="#how-systems-fake-memory" id="toc-how-systems-fake-memory" class="nav-link" data-scroll-target="#how-systems-fake-memory"><span class="header-section-number">11.4</span> How Systems Fake Memory</a>
+  <ul class="collapse">
+  <li><a href="#conversation-history-concatenation" id="toc-conversation-history-concatenation" class="nav-link" data-scroll-target="#conversation-history-concatenation"><span class="header-section-number">11.4.1</span> Conversation History Concatenation</a></li>
+  <li><a href="#summarization" id="toc-summarization" class="nav-link" data-scroll-target="#summarization"><span class="header-section-number">11.4.2</span> Summarization</a></li>
+  <li><a href="#key-value-storage" id="toc-key-value-storage" class="nav-link" data-scroll-target="#key-value-storage"><span class="header-section-number">11.4.3</span> Key-Value Storage</a></li>
+  <li><a href="#hybrid-approaches" id="toc-hybrid-approaches" class="nav-link" data-scroll-target="#hybrid-approaches"><span class="header-section-number">11.4.4</span> Hybrid Approaches</a></li>
+  </ul></li>
+  <li><a href="#external-memory-retrieval-augmented-generation" id="toc-external-memory-retrieval-augmented-generation" class="nav-link" data-scroll-target="#external-memory-retrieval-augmented-generation"><span class="header-section-number">11.5</span> External Memory: Retrieval-Augmented Generation</a>
+  <ul class="collapse">
+  <li><a href="#vector-databases" id="toc-vector-databases" class="nav-link" data-scroll-target="#vector-databases"><span class="header-section-number">11.5.1</span> Vector Databases</a></li>
+  </ul></li>
+  <li><a href="#parametric-memory-vs.-contextual-memory" id="toc-parametric-memory-vs.-contextual-memory" class="nav-link" data-scroll-target="#parametric-memory-vs.-contextual-memory"><span class="header-section-number">11.6</span> Parametric Memory vs.&nbsp;Contextual Memory</a></li>
+  <li><a href="#why-reliable-memory-requires-external-infrastructure" id="toc-why-reliable-memory-requires-external-infrastructure" class="nav-link" data-scroll-target="#why-reliable-memory-requires-external-infrastructure"><span class="header-section-number">11.7</span> Why Reliable Memory Requires External Infrastructure</a></li>
+  <li><a href="#architectural-patterns-for-memory-in-llm-applications" id="toc-architectural-patterns-for-memory-in-llm-applications" class="nav-link" data-scroll-target="#architectural-patterns-for-memory-in-llm-applications"><span class="header-section-number">11.8</span> Architectural Patterns for Memory in LLM Applications</a>
+  <ul class="collapse">
+  <li><a href="#pattern-1-stateless-with-full-history" id="toc-pattern-1-stateless-with-full-history" class="nav-link" data-scroll-target="#pattern-1-stateless-with-full-history"><span class="header-section-number">11.8.1</span> Pattern 1: Stateless with Full History</a></li>
+  <li><a href="#pattern-2-sliding-window" id="toc-pattern-2-sliding-window" class="nav-link" data-scroll-target="#pattern-2-sliding-window"><span class="header-section-number">11.8.2</span> Pattern 2: Sliding Window</a></li>
+  <li><a href="#pattern-3-summarization-based" id="toc-pattern-3-summarization-based" class="nav-link" data-scroll-target="#pattern-3-summarization-based"><span class="header-section-number">11.8.3</span> Pattern 3: Summarization-Based</a></li>
+  <li><a href="#pattern-4-retrieval-augmented" id="toc-pattern-4-retrieval-augmented" class="nav-link" data-scroll-target="#pattern-4-retrieval-augmented"><span class="header-section-number">11.8.4</span> Pattern 4: Retrieval-Augmented</a></li>
+  <li><a href="#pattern-5-hybrid" id="toc-pattern-5-hybrid" class="nav-link" data-scroll-target="#pattern-5-hybrid"><span class="header-section-number">11.8.5</span> Pattern 5: Hybrid</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">11.9</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-09.html">Part III — Context and Working State</a></li><li class="breadcrumb-item"><a href="./chapter-10.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="thesis" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="thesis"><span class="header-section-number">11.1</span> Thesis</h2>
+<p>Context looks like memory but is not. An LLM has no persistent memory across sessions: information provided in one turn is gone in the next unless explicitly re-supplied. Systems that appear to remember do so through external infrastructure — conversation history concatenation, summarization, or retrieval — not through anything intrinsic to the model. Understanding this distinction is essential for building reliable applications.</p>
+</section>
+<section id="why-context-is-not-persistent-memory" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="why-context-is-not-persistent-memory"><span class="header-section-number">11.2</span> Why Context Is Not Persistent Memory</h2>
+<p>The previous chapter established that the context window is a volatile working state. When a model finishes predicting a sequence — when the response is complete, the session ends, or the application starts a new request — the context is discarded. The model’s weights remain unchanged. The next request starts with a fresh context.</p>
+<p>This is a structural property of the architecture, not a limitation that can be trained away. The model’s forward pass is stateless: it processes an input sequence and produces an output sequence, with no internal state carried over between calls. The only “state” is the context itself, and that state belongs to the application, not to the model.</p>
+<p>To see why this matters, consider a conversation:</p>
+<blockquote class="blockquote">
+<p><strong>User:</strong> My name is Alice. <strong>Assistant:</strong> Nice to meet you, Alice! How can I help you today? <strong>User:</strong> What’s my name?</p>
+</blockquote>
+<p>A human would answer “Alice” without hesitation. An LLM, presented with this exact conversation as a single context, would also answer correctly. But if the second turn is sent as a <em>new request</em> — without the first turn included — the model has no way to know the user’s name.</p>
+<blockquote class="blockquote">
+<p><strong>User:</strong> What’s my name? <strong>Assistant:</strong> I don’t know your name. You haven’t told me yet.</p>
+</blockquote>
+<p>This is not an error. The model is behaving correctly within its architectural constraints. It has no memory.</p>
+</section>
+<section id="how-context-window-persistence-works" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="how-context-window-persistence-works"><span class="header-section-number">11.3</span> How Context Window Persistence Works</h2>
+<p>In a typical chat application, the illusion of memory is created by <strong>context window concatenation</strong>. Every new user message is appended to the previous conversation history, and the entire sequence — system prompt, prior exchanges, and the new message — is sent as a single context.</p>
+<p>The model processes this concatenated history and generates a response based on all of it. From the perspective of the model, this is just a longer prompt. It does not “remember” the earlier turns in any meaningful sense; it is simply reading them again because they are present in the context.</p>
+<p>This approach works as long as the conversation stays within the context window limit. Once the accumulated history exceeds the limit, older content must be dropped, compressed, or summarized.</p>
+<section id="the-forgetting-problem" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="the-forgetting-problem"><span class="header-section-number">11.3.1</span> The Forgetting Problem</h3>
+<p>Context window concatenation creates a predictable failure pattern: <strong>forgetting through truncation</strong>. When the conversation exceeds the context window limit, the oldest turns — which may contain important information — are the first to be dropped.</p>
+<p>Most applications handle this with a <strong>first-in, first-out (FIFO)</strong> eviction policy: when the context reaches the limit, the earliest turns are removed to make room for new ones. This means that information provided early in a long conversation is progressively forgotten, not because the model cannot use it, but because it is no longer present.</p>
+<p>Consider a long technical support conversation:</p>
+<blockquote class="blockquote">
+<p><strong>Turn 1:</strong> I’m having trouble with my account. My account number is ACCT-98765. <strong>[20 turns of troubleshooting later]</strong> <strong>Turn 21:</strong> So can you check the status of my account now?</p>
+</blockquote>
+<p>If turns 1–10 have been evicted to make room for later turns, the model no longer has access to the account number. It cannot look it up. The application must either keep that information in the context or store it externally.</p>
+</section>
+</section>
+<section id="how-systems-fake-memory" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="how-systems-fake-memory"><span class="header-section-number">11.4</span> How Systems Fake Memory</h2>
+<p>Since the model has no intrinsic memory, applications must build it. There are several common approaches.</p>
+<section id="conversation-history-concatenation" class="level3" data-number="11.4.1">
+<h3 data-number="11.4.1" class="anchored" data-anchor-id="conversation-history-concatenation"><span class="header-section-number">11.4.1</span> Conversation History Concatenation</h3>
+<p>This is the simplest approach, described above. The entire conversation is sent as context. It works for short conversations but breaks down at scale. It also means that every response costs more (in both latency and compute) as the conversation grows, because the model processes all previous tokens on every request.</p>
+</section>
+<section id="summarization" class="level3" data-number="11.4.2">
+<h3 data-number="11.4.2" class="anchored" data-anchor-id="summarization"><span class="header-section-number">11.4.2</span> Summarization</h3>
+<p>When the conversation exceeds the context window, older turns can be summarized. A separate model call (or a dedicated summarization model) produces a condensed version of the early conversation:</p>
+<blockquote class="blockquote">
+<p>User had account ACCT-98765 and was reporting login issues. Troubleshooting steps attempted: password reset, browser cache clear. Problem persists on mobile app.</p>
+</blockquote>
+<p>This summary replaces the original turns in the context. The model can then use the summary as a reference for subsequent responses.</p>
+<p>Summarization is lossy. Details may be omitted, especially if the summarizer does not know which details will be important later. The summary also occupies context space, reducing the room available for new conversation.</p>
+</section>
+<section id="key-value-storage" class="level3" data-number="11.4.3">
+<h3 data-number="11.4.3" class="anchored" data-anchor-id="key-value-storage"><span class="header-section-number">11.4.3</span> Key-Value Storage</h3>
+<p>A more structured approach is to extract key information from the conversation and store it in an external key-value store:</p>
+<ul>
+<li>User: Alice</li>
+<li>Account: ACCT-98765</li>
+<li>Issue: Login failure, mobile app</li>
+<li>Steps taken: password reset, cache clear</li>
+</ul>
+<p>The relevant values are injected into the context (typically the system prompt or a dedicated context field) on each request. This approach requires the application to parse the conversation and extract structured information, which itself requires an LLM call or a rule-based system.</p>
+</section>
+<section id="hybrid-approaches" class="level3" data-number="11.4.4">
+<h3 data-number="11.4.4" class="anchored" data-anchor-id="hybrid-approaches"><span class="header-section-number">11.4.4</span> Hybrid Approaches</h3>
+<p>Most production systems use a combination: conversation concatenation for recent turns, summarization for older turns, and structured key-value storage for critical information. The art is in deciding what to store where, and when to transition between strategies.</p>
+</section>
+</section>
+<section id="external-memory-retrieval-augmented-generation" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="external-memory-retrieval-augmented-generation"><span class="header-section-number">11.5</span> External Memory: Retrieval-Augmented Generation</h2>
+<p>The most robust approach to providing memory at scale is <strong>retrieval-augmented generation (RAG)</strong> , which we introduced briefly in earlier chapters and will examine in greater depth in a later volume.</p>
+<p>RAG works by maintaining an external knowledge base — typically a vector database — that stores representations of documents, conversation summaries, or other structured information. Before each model call, the application retrieves the most relevant items from this database and includes them in the context.</p>
+<p>The process:</p>
+<ol type="1">
+<li>A user asks a question or provides a prompt.</li>
+<li>The application embeds this query into a vector representation (using an embedding model).</li>
+<li>The vector database returns the items whose embeddings are most similar to the query embedding.</li>
+<li>The retrieved items are inserted into the model’s context as additional information.</li>
+<li>The model generates a response conditioned on both the user’s input and the retrieved material.</li>
+</ol>
+<p>RAG provides several advantages over in-context memory:</p>
+<ul>
+<li><strong>Scalable capacity.</strong> The external database can hold millions of documents. Context window limits no longer bound the total information available.</li>
+<li><strong>Selective retrieval.</strong> Only relevant information is included in the context, reducing noise and attention dilution.</li>
+<li><strong>Persistence.</strong> Information persists across sessions, applications, and deployments. Retrieving it does not depend on it being in the current conversation history.</li>
+<li><strong>Updateability.</strong> The database can be updated independently of the model. New information can be added without retraining.</li>
+</ul>
+<p>RAG is not perfect. Retrieval can fail (returning irrelevant or missing documents). The quality of the embedding model matters enormously. And the retrieved documents must still fit within the context window, so there are practical limits on how much can be retrieved per request.</p>
+<section id="vector-databases" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="vector-databases"><span class="header-section-number">11.5.1</span> Vector Databases</h3>
+<p>Vector databases (such as Pinecone, Weaviate, Chroma, and FAISS) are specialized stores designed for similarity search over high-dimensional vectors. They index embeddings and support approximate nearest-neighbor (ANN) search, which is much faster than exhaustive comparison.</p>
+<p>The key design choices for a vector database in a memory system include:</p>
+<ul>
+<li><strong>Chunking strategy:</strong> How documents are split into indexed units. Smaller chunks improve retrieval precision but increase the number of items to search.</li>
+<li><strong>Embedding model:</strong> The model used to convert text into vectors. Different embedding models capture different semantic properties.</li>
+<li><strong>Similarity metric:</strong> Usually cosine similarity or dot product, determining how “closeness” in vector space is measured.</li>
+<li><strong>Metadata filtering:</strong> Many vector databases support filtering on metadata fields (date, source, category) alongside vector similarity, improving retrieval relevance.</li>
+</ul>
+</section>
+</section>
+<section id="parametric-memory-vs.-contextual-memory" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="parametric-memory-vs.-contextual-memory"><span class="header-section-number">11.6</span> Parametric Memory vs.&nbsp;Contextual Memory</h2>
+<p>A useful distinction for understanding memory in LLMs is between <strong>parametric memory</strong> and <strong>contextual memory</strong>.</p>
+<ul>
+<li><p><strong>Parametric memory</strong> is what is stored in the model’s weights. It is acquired through training: the statistical patterns, facts, and linguistic regularities that the model learns from the training corpus. Parametric memory is persistent (it survives across sessions), but it is not precise (it stores distributions, not records) and it cannot be updated without retraining or fine-tuning.</p></li>
+<li><p><strong>Contextual memory</strong> is what is provided in the context window at inference time. It is the conversation history, the retrieved documents, the system prompt. Contextual memory is precise (the model sees the exact text) and mutable (the application controls what goes into the context), but it is volatile (lost after the session unless re-supplied).</p></li>
+</ul>
+<p>The relationship between these two kinds of memory determines much of the model’s behavior. A fact that is present in both parametric and contextual memory is almost certain to be used correctly. A fact that is in parametric memory but not in context may or may not be recalled, depending on the model’s training and the prompt formulation. A fact that is in context but contradicts parametric memory will typically be used — the model will follow the context — but may produce outputs that show signs of conflict (hesitation, hedging, or inconsistency).</p>
+</section>
+<section id="why-reliable-memory-requires-external-infrastructure" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="why-reliable-memory-requires-external-infrastructure"><span class="header-section-number">11.7</span> Why Reliable Memory Requires External Infrastructure</h2>
+<p>The central claim of this chapter is that <strong>LLMs do not have reliable memory, and they cannot be given reliable memory through the model alone.</strong> Any system that requires persistent, accurate, and updateable memory must build it in the application layer.</p>
+<p>This is not a limitation that future models will overcome. It is a structural consequence of the architecture. As long as models make predictions from a context window, information outside that window is invisible. Extending the context window makes the invisible interval longer, but does not change the fundamental constraint.</p>
+<p>The practical implication is clear: if your application needs to remember information across sessions, or retain large amounts of structured data, do not rely on the model to do it. Use a database. Use a vector store. Use a key-value cache. Use whatever external storage is appropriate. The model’s role is to process the information you provide, not to store it.</p>
+</section>
+<section id="architectural-patterns-for-memory-in-llm-applications" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="architectural-patterns-for-memory-in-llm-applications"><span class="header-section-number">11.8</span> Architectural Patterns for Memory in LLM Applications</h2>
+<p>Several architectural patterns have emerged for managing memory in LLM applications. Each has different trade-offs.</p>
+<section id="pattern-1-stateless-with-full-history" class="level3" data-number="11.8.1">
+<h3 data-number="11.8.1" class="anchored" data-anchor-id="pattern-1-stateless-with-full-history"><span class="header-section-number">11.8.1</span> Pattern 1: Stateless with Full History</h3>
+<p>The application sends the entire conversation history with each request. Simple to implement, but bounded by context window limits and increasingly expensive as the conversation grows.</p>
+<p><em>Best for:</em> short interactions, demos, low-traffic applications.</p>
+</section>
+<section id="pattern-2-sliding-window" class="level3" data-number="11.8.2">
+<h3 data-number="11.8.2" class="anchored" data-anchor-id="pattern-2-sliding-window"><span class="header-section-number">11.8.2</span> Pattern 2: Sliding Window</h3>
+<p>The application keeps the most recent N turns and drops older ones. Controlled cost and latency, but loses early information.</p>
+<p><em>Best for:</em> applications where only recent context matters (e.g., short-lived tasks).</p>
+</section>
+<section id="pattern-3-summarization-based" class="level3" data-number="11.8.3">
+<h3 data-number="11.8.3" class="anchored" data-anchor-id="pattern-3-summarization-based"><span class="header-section-number">11.8.3</span> Pattern 3: Summarization-Based</h3>
+<p>The application periodically summarizes older conversation turns and injects the summary into the system prompt or a designated context field. Retains key information with bounded context usage, but the summaries are lossy and require compute.</p>
+<p><em>Best for:</em> long-running conversations, virtual assistants, customer support.</p>
+</section>
+<section id="pattern-4-retrieval-augmented" class="level3" data-number="11.8.4">
+<h3 data-number="11.8.4" class="anchored" data-anchor-id="pattern-4-retrieval-augmented"><span class="header-section-number">11.8.4</span> Pattern 4: Retrieval-Augmented</h3>
+<p>The application maintains an external knowledge base and retrieves relevant items for each request. Scalable and persistent, but requires retrieval infrastructure and careful chunking.</p>
+<p><em>Best for:</em> knowledge-intensive applications, question answering, documentation assistants.</p>
+</section>
+<section id="pattern-5-hybrid" class="level3" data-number="11.8.5">
+<h3 data-number="11.8.5" class="anchored" data-anchor-id="pattern-5-hybrid"><span class="header-section-number">11.8.5</span> Pattern 5: Hybrid</h3>
+<p>The application combines two or more of the above patterns. For example, a sliding window for recent conversation, a summary for the conversation so far, and a vector database for document retrieval.</p>
+<p><em>Best for:</em> production systems with complex requirements.</p>
+</section>
+</section>
+<section id="summary" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">11.9</span> Summary</h2>
+<ul>
+<li>The context window is not persistent memory. Each new session starts from scratch, and information in one turn is not remembered in the next.</li>
+<li>The illusion of memory is created through context window concatenation, which is bounded and lossy.</li>
+<li>Systems fake memory through history concatenation, summarization, key-value storage, and retrieval-augmented generation.</li>
+<li>The fundamental distinction is between parametric memory (weights, persistent but imprecise) and contextual memory (tokens, precise but volatile).</li>
+<li>Reliable memory in LLM applications requires external infrastructure — databases, vector stores, and retrieval systems — not model capabilities.</li>
+<li>Choosing the right memory architecture depends on the application’s requirements for persistence, capacity, precision, and cost.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-09.html" class="pagination-link" aria-label="Chapter 9 — Context Window and Working State">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-11.html" class="pagination-link" aria-label="Chapter 11 — Context Sensitivity and Contamination">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Context Sensitivity and Contamination</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

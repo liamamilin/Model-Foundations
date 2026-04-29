@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>19&nbsp; Chapter 18 — From Model Capability to System Capability – Volume I — Model Foundations</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./summary.html" rel="next">
+<link href="./chapter-17.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-17.html">Part V — Models as System Components</a></li><li class="breadcrumb-item"><a href="./chapter-18.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — From Model Capability to System Capability</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume I — Model Foundations</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — What an LLM Is</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Language Models as Predictive Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Tokens, Text, and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Probability, Generation, and Sampling Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — What LLMs Are Not</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Training and Formation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Pretraining and Pattern Formation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Latent Knowledge and Generalization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Post-Training and Alignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Instruction Following as Learned Behavior</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Context and Working State</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Context Sensitivity and Contamination</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Capabilities and Limits</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Language Understanding and Generation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Reasoning-Like Behavior</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Generalization, Transfer, and Interface Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Hallucination and Weak Grounding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Inconsistency, Drift, and Capability Illusion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Models as System Components</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — The Model Is Not the System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — From Model Capability to System Capability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-gap-between-demo-and-production" id="toc-the-gap-between-demo-and-production" class="nav-link active" data-scroll-target="#the-gap-between-demo-and-production"><span class="header-section-number">19.1</span> The Gap Between Demo and Production</a></li>
+  <li><a href="#model-capability-vs.-system-capability" id="toc-model-capability-vs.-system-capability" class="nav-link" data-scroll-target="#model-capability-vs.-system-capability"><span class="header-section-number">19.2</span> Model Capability vs.&nbsp;System Capability</a></li>
+  <li><a href="#how-system-components-multiply-capability" id="toc-how-system-components-multiply-capability" class="nav-link" data-scroll-target="#how-system-components-multiply-capability"><span class="header-section-number">19.3</span> How System Components Multiply Capability</a></li>
+  <li><a href="#case-studies" id="toc-case-studies" class="nav-link" data-scroll-target="#case-studies"><span class="header-section-number">19.4</span> Case Studies</a>
+  <ul class="collapse">
+  <li><a href="#case-study-1-chatbot" id="toc-case-study-1-chatbot" class="nav-link" data-scroll-target="#case-study-1-chatbot"><span class="header-section-number">19.4.1</span> Case Study 1: Chatbot</a></li>
+  <li><a href="#case-study-2-code-assistant" id="toc-case-study-2-code-assistant" class="nav-link" data-scroll-target="#case-study-2-code-assistant"><span class="header-section-number">19.4.2</span> Case Study 2: Code Assistant</a></li>
+  <li><a href="#case-study-3-search" id="toc-case-study-3-search" class="nav-link" data-scroll-target="#case-study-3-search"><span class="header-section-number">19.4.3</span> Case Study 3: Search</a></li>
+  <li><a href="#case-study-4-writing-tool" id="toc-case-study-4-writing-tool" class="nav-link" data-scroll-target="#case-study-4-writing-tool"><span class="header-section-number">19.4.4</span> Case Study 4: Writing Tool</a></li>
+  </ul></li>
+  <li><a href="#the-reliability-ceiling" id="toc-the-reliability-ceiling" class="nav-link" data-scroll-target="#the-reliability-ceiling"><span class="header-section-number">19.5</span> The Reliability Ceiling</a></li>
+  <li><a href="#cost-latency-and-quality-trade-offs" id="toc-cost-latency-and-quality-trade-offs" class="nav-link" data-scroll-target="#cost-latency-and-quality-trade-offs"><span class="header-section-number">19.6</span> Cost, Latency, and Quality Trade-offs</a></li>
+  <li><a href="#the-maturity-model-for-llm-applications" id="toc-the-maturity-model-for-llm-applications" class="nav-link" data-scroll-target="#the-maturity-model-for-llm-applications"><span class="header-section-number">19.7</span> The Maturity Model for LLM Applications</a></li>
+  <li><a href="#final-reflection-understanding-the-model" id="toc-final-reflection-understanding-the-model" class="nav-link" data-scroll-target="#final-reflection-understanding-the-model"><span class="header-section-number">19.8</span> Final Reflection: Understanding the Model</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">19.9</span> Exercises</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-17.html">Part V — Models as System Components</a></li><li class="breadcrumb-item"><a href="./chapter-18.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — From Model Capability to System Capability</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — From Model Capability to System Capability</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-gap-between-demo-and-production" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="the-gap-between-demo-and-production"><span class="header-section-number">19.1</span> The Gap Between Demo and Production</h2>
+<p>Every major LLM release is accompanied by a demo. The demo shows the model doing something impressive: writing a poem, solving a math problem, explaining a complex concept, writing code. The demo works. The audience is awed.</p>
+<p>Then a team takes that model and tries to build a product. The product does not work as well as the demo. Users report errors, inconsistencies, hallucinations. The team iterates. They add components. They build infrastructure. Slowly, the product improves.</p>
+<p>This gap—between what the model can do in a carefully staged demo and what it can do in production—is the central challenge of LLM application engineering. It arises because <strong>product capability is not the same as model capability</strong>.</p>
+<p>In this final chapter, we examine what it means to move from model capability to system capability, why system components multiply (or divide) model capability, and how understanding the model makes you a better system builder.</p>
+</section>
+<section id="model-capability-vs.-system-capability" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="model-capability-vs.-system-capability"><span class="header-section-number">19.2</span> Model Capability vs.&nbsp;System Capability</h2>
+<p>Let us define our terms precisely.</p>
+<p><strong>Model capability</strong> is the set of tasks that the model can perform with some nonzero probability of success, given an optimal prompt and ideal conditions. It is an upper bound: the best possible performance the model can achieve.</p>
+<p><strong>System capability</strong> is the set of tasks that the complete application can perform reliably in production, given real users, real inputs, and real constraints. It is the lower bound: the performance the user actually experiences.</p>
+<p>The relationship between the two is:</p>
+<p><span class="math display">\[\text{System Capability} = f(\text{Model Capability}, \text{System Components}, \text{Operational Conditions})\]</span></p>
+<p>Where <span class="math inline">\(f\)</span> is a complex function that can be either multiplicative or divisive.</p>
+<p>In the best case, system components <em>multiply</em> model capability. A good retrieval system lets the model answer questions it could not answer from parametric knowledge alone. Good validation catches errors the model would otherwise produce. Good routing directs each task to the model best suited for it. The system makes the model more capable than it is alone.</p>
+<p>In the worst case, system components <em>divide</em> model capability. Poor retrieval feeds the model irrelevant information, causing it to produce worse answers than it would have from parametric knowledge alone. Poor context management truncates relevant history, depriving the model of essential context. Poor routing sends complex reasoning tasks to small models that cannot handle them. The system makes the model less capable than it is alone.</p>
+<p>The system designer’s job is to ensure <span class="math inline">\(f\)</span> is a multiplier, not a divider.</p>
+</section>
+<section id="how-system-components-multiply-capability" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="how-system-components-multiply-capability"><span class="header-section-number">19.3</span> How System Components Multiply Capability</h2>
+<p>Let us examine the multiplier effect for each major system component:</p>
+<p><strong>Retrieval (RAG).</strong> A model’s parametric knowledge is limited to what it saw during training. A RAG system gives the model access to a much larger body of information: product documentation, internal knowledge bases, recent news, user-specific data. The effective “knowledge” of the system is not the model’s parametric memory, but the union of the model’s memory and the retrieval index. The retrieval system multiplies the model’s knowledge by orders of magnitude.</p>
+<p><strong>Tool use.</strong> A model alone cannot perform precise arithmetic, query a database, or execute code. With tool access, it can. The system multiplies the model’s capabilities by giving it access to deterministic, reliable external functions. A model that cannot add three-digit numbers reliably (it can, but with errors) can solve complex math problems by delegating computation to a code interpreter.</p>
+<p><strong>Validation and verification.</strong> A model alone produces unchecked output. A validation layer checks for errors and rejects bad outputs. This does not make the model more accurate on individual generations, but it dramatically improves the <em>reliability</em> of the system: bad outputs are caught before they reach the user. The system’s effective accuracy is not the model’s per-generation accuracy, but the accuracy after validation filtering.</p>
+<p><strong>Ensemble and aggregation.</strong> By generating multiple outputs and aggregating them (majority voting, ranking, or selection), the system can achieve reliability far beyond any single generation. If a model answers correctly 80% of the time, a majority vote across 5 independent generations can exceed 95% accuracy (assuming errors are independent, which they are not perfectly, but the improvement is significant).</p>
+<p><strong>Routing.</strong> A routing system can direct each query to the model best suited for it. Simple factual queries go to a small, fast, cheap model. Complex reasoning goes to a larger, slower, more capable model. Creative tasks go to a model with high fluency. The system’s overall capability is a weighted combination of multiple models’ strengths, not the capability of any single model.</p>
+</section>
+<section id="case-studies" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="case-studies"><span class="header-section-number">19.4</span> Case Studies</h2>
+<section id="case-study-1-chatbot" class="level3" data-number="19.4.1">
+<h3 data-number="19.4.1" class="anchored" data-anchor-id="case-study-1-chatbot"><span class="header-section-number">19.4.1</span> Case Study 1: Chatbot</h3>
+<p><strong>Model alone.</strong> A raw LLM deployed as a chatbot: no conversation history, no knowledge base, no safety filters. Users get inconsistent answers, the model has no memory of past conversations, and it says harmful things.</p>
+<p><strong>With system.</strong> Conversation history management maintains context. A retrieval system provides access to product documentation. Guardrails block harmful content. A routing layer distinguishes between simple FAQs (handled by a small, fast model) and complex support issues (handled by a large model and escalated to humans when needed).</p>
+<p><strong>System capability vs.&nbsp;model capability.</strong> The model alone would fail as a customer support chatbot. The system makes it viable. The model’s role is important, but the system components determine whether users have a good experience.</p>
+</section>
+<section id="case-study-2-code-assistant" class="level3" data-number="19.4.2">
+<h3 data-number="19.4.2" class="anchored" data-anchor-id="case-study-2-code-assistant"><span class="header-section-number">19.4.2</span> Case Study 2: Code Assistant</h3>
+<p><strong>Model alone.</strong> A code model can generate code from natural language descriptions. But it cannot run the code, cannot check for syntax errors, and cannot access a project’s codebase or documentation.</p>
+<p><strong>With system.</strong> The system provides a code sandbox where generated code is executed and tested. It retrieves relevant code from the project’s repository. It checks generated code against the project’s style guide and API conventions. It tests the code before presenting it to the user.</p>
+<p><strong>System capability vs.&nbsp;model capability.</strong> The model alone might generate plausible-looking code that does not compile. The system with execution and testing produces working code. The system multiplies the model’s capability.</p>
+</section>
+<section id="case-study-3-search" class="level3" data-number="19.4.3">
+<h3 data-number="19.4.3" class="anchored" data-anchor-id="case-study-3-search"><span class="header-section-number">19.4.3</span> Case Study 3: Search</h3>
+<p><strong>Model alone.</strong> A raw LLM answering search queries would be a hallucination generator. It would confidently produce fabricated information with no citations.</p>
+<p><strong>With system.</strong> A search system retrieves relevant documents, passes them to the model as context, and instructs the model to answer only from that context. The system validates that the answer is grounded in the retrieved documents. It provides citations and links to sources.</p>
+<p><strong>System capability vs.&nbsp;model capability.</strong> In this case, the system <em>constrains</em> the model to prevent hallucination. The model’s raw capability would produce more fluent but less accurate answers. The system trades some fluency for reliability—a good trade for search.</p>
+</section>
+<section id="case-study-4-writing-tool" class="level3" data-number="19.4.4">
+<h3 data-number="19.4.4" class="anchored" data-anchor-id="case-study-4-writing-tool"><span class="header-section-number">19.4.4</span> Case Study 4: Writing Tool</h3>
+<p><strong>Model alone.</strong> A model can generate text, but it has no sense of the user’s style, no ability to revise based on feedback, and no way to ensure consistency across a long document.</p>
+<p><strong>With system.</strong> The system maintains a style profile based on the user’s past writing. It uses iterative refinement: generate, get feedback, revise. It tracks consistency across sections, checking for contradictions. It provides structured editing capabilities: expand, summarize, rewrite, paraphrase.</p>
+<p><strong>System capability vs.&nbsp;model capability.</strong> The model provides the raw generation ability. The system provides the structure, consistency, and iteration that make the tool useful for real writing tasks.</p>
+</section>
+</section>
+<section id="the-reliability-ceiling" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="the-reliability-ceiling"><span class="header-section-number">19.5</span> The Reliability Ceiling</h2>
+<p>No matter how good the system, there is a fundamental limit on reliability. We call this the <strong>reliability ceiling</strong>.</p>
+<p>The reliability ceiling is determined by the weakest link in the system. If the model hallucinates on 5% of queries, and the validation layer catches only 80% of hallucinations, the system’s effective hallucination rate is 1%. If you improve the model to hallucinate on only 1% of queries, the system rate drops to 0.2%. But if the validation layer catches only 90%, the 0.1% residual becomes the bottleneck.</p>
+<p>Each component sets a floor. The model defines the ceiling on <em>what is possible</em>. The system defines the floor on <em>what the user experiences</em>. Improving the system raises the floor; improving the model raises the ceiling. Both matter, but for many practical applications, the floor matters more.</p>
+</section>
+<section id="cost-latency-and-quality-trade-offs" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="cost-latency-and-quality-trade-offs"><span class="header-section-number">19.6</span> Cost, Latency, and Quality Trade-offs</h2>
+<p>System design for LLMs is a three-way optimization:</p>
+<p><strong>Cost.</strong> Larger models cost more per token. More system components (retrieval, validation, ensemble) add cost. More context tokens add cost. Cost scales with usage.</p>
+<p><strong>Latency.</strong> Each system component adds latency. Retrieval takes time. Validation takes time. Ensemble methods multiply generation time. Context grows linearly with conversation length, increasing per-turn latency.</p>
+<p><strong>Quality.</strong> More capable models produce better outputs. More system components improve reliability. More context improves accuracy. But each improvement adds cost, latency, or both.</p>
+<p>The system designer must navigate these trade-offs. A common pattern is <em>tiered service</em>: simple queries go to a fast, cheap pipeline; complex queries go to a slower, more expensive pipeline. Another is <em>speculative processing</em>: generate a quick answer, then refine if time permits.</p>
+<p>There is no universal optimum. The right design depends on the application’s requirements for cost, latency, and quality.</p>
+</section>
+<section id="the-maturity-model-for-llm-applications" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="the-maturity-model-for-llm-applications"><span class="header-section-number">19.7</span> The Maturity Model for LLM Applications</h2>
+<p>LLM applications evolve through stages of maturity:</p>
+<p><strong>Stage 1: Proof of Concept.</strong> A raw model with a simple prompt. It works in a demo, fails in production. No context management, no retrieval, no validation. Cost and latency are not managed.</p>
+<p><strong>Stage 2: Minimal Viable Product.</strong> Basic context management is added. Simple instructions and guardrails are implemented. One retrieval source is connected. The system works for a narrow use case with significant human oversight.</p>
+<p><strong>Stage 3: Production System.</strong> Full context management with trimming and summarization. Multiple retrieval sources with ranking and filtering. Validation of outputs against schema and policy. Routing between models. Monitoring and logging are in place. Cost and latency are optimized.</p>
+<p><strong>Stage 4: Adaptive System.</strong> The system learns from user feedback. It adjusts model selection, retrieval strategies, and prompt templates based on performance data. It detects drift and adapts automatically. It uses ensemble methods for critical tasks. It can explain its own decisions.</p>
+<p>Stage 4 is aspirational for most organizations. Most production LLM applications are at Stage 3. Knowing which stage you are at helps you prioritize improvements: a Stage 1 system benefits most from basic system components (context management, retrieval), not from a better model. A Stage 3 system benefits most from optimization, monitoring, and fine-tuning of existing components.</p>
+</section>
+<section id="final-reflection-understanding-the-model" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="final-reflection-understanding-the-model"><span class="header-section-number">19.8</span> Final Reflection: Understanding the Model</h2>
+<p>Throughout this book, we have explored the LLM from first principles. We have examined its architecture, its training, its capabilities, and its limitations. We have seen that the model is a next-token prediction engine, and almost everything about its capabilities and limitations follows from that fact.</p>
+<p>This understanding is not just academic. It is the foundation for building good systems.</p>
+<p>When you understand that the model has no ground truth check, you design validation layers.</p>
+<p>When you understand that the model’s knowledge is frozen at training time, you design retrieval systems.</p>
+<p>When you understand that the model has no persistent memory, you design context management.</p>
+<p>When you understand that the model’s output is probabilistic, you design for inconsistency.</p>
+<p>When you understand that the model is a pattern completer, not a thinker, you design guardrails.</p>
+<p>The best system builders are those who understand the model most deeply. They know what the model can and cannot do, and they design systems that amplify the first and compensate for the second. They do not treat the model as a magic black box; they treat it as a component with known properties, known failure modes, and known limits.</p>
+<p>This is the thesis of Volume I: that understanding the model from first principles makes you a more effective engineer, researcher, and builder. The next volume will apply this understanding to specific domains—code, science, creativity, decision-making—and explore what it means to build with LLMs in practice.</p>
+<p>But for now, the lesson is clear: know thy model. Build thy system. And never confuse the one for the other.</p>
+</section>
+<section id="exercises" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">19.9</span> Exercises</h2>
+<ol type="1">
+<li><p><strong>Capability gap analysis.</strong> For an LLM application you are familiar with, identify three specific differences between what the model can do in a demo and what the system does in production.</p></li>
+<li><p><strong>System multiplier estimation.</strong> Pick a specific task and estimate how much the system improves reliability over the raw model. Consider retrieval, validation, and ensemble effects.</p></li>
+<li><p><strong>Trade-off design.</strong> Design a tiered system for an LLM application. Define the criteria for routing requests to different tiers. Estimate the cost-latency-quality trade-offs.</p></li>
+<li><p><strong>Maturity assessment.</strong> Assess an LLM application you use or build against the four-stage maturity model. What stage is it at? What would it take to move to the next stage?</p></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-17.html" class="pagination-link" aria-label="Chapter 17 — The Model Is Not the System">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — The Model Is Not the System</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./summary.html" class="pagination-link" aria-label="Summary">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Chapter 5 — Pretraining and Pattern Formation – Volume I — Model Foundations</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-06.html" rel="next">
+<link href="./chapter-04.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-05.html">Part II — Training and Formation</a></li><li class="breadcrumb-item"><a href="./chapter-05.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Pretraining and Pattern Formation</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume I — Model Foundations</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — What an LLM Is</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Language Models as Predictive Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Tokens, Text, and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Probability, Generation, and Sampling Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — What LLMs Are Not</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Training and Formation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Pretraining and Pattern Formation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Latent Knowledge and Generalization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Post-Training and Alignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Instruction Following as Learned Behavior</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Context and Working State</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Context Sensitivity and Contamination</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Capabilities and Limits</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Language Understanding and Generation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Reasoning-Like Behavior</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Generalization, Transfer, and Interface Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Hallucination and Weak Grounding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Inconsistency, Drift, and Capability Illusion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Models as System Components</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — The Model Is Not the System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — From Model Capability to System Capability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-pretraining-objective" id="toc-the-pretraining-objective" class="nav-link active" data-scroll-target="#the-pretraining-objective"><span class="header-section-number">6.1</span> The Pretraining Objective</a></li>
+  <li><a href="#what-learning-means-in-a-neural-network" id="toc-what-learning-means-in-a-neural-network" class="nav-link" data-scroll-target="#what-learning-means-in-a-neural-network"><span class="header-section-number">6.2</span> What “Learning” Means in a Neural Network</a>
+  <ul class="collapse">
+  <li><a href="#the-loss-landscape" id="toc-the-loss-landscape" class="nav-link" data-scroll-target="#the-loss-landscape"><span class="header-section-number">6.2.1</span> The Loss Landscape</a></li>
+  </ul></li>
+  <li><a href="#statistical-patterns-the-model-learns" id="toc-statistical-patterns-the-model-learns" class="nav-link" data-scroll-target="#statistical-patterns-the-model-learns"><span class="header-section-number">6.3</span> Statistical Patterns the Model Learns</a>
+  <ul class="collapse">
+  <li><a href="#word-co-occurrence" id="toc-word-co-occurrence" class="nav-link" data-scroll-target="#word-co-occurrence"><span class="header-section-number">6.3.1</span> Word Co-occurrence</a></li>
+  <li><a href="#syntax-and-grammar" id="toc-syntax-and-grammar" class="nav-link" data-scroll-target="#syntax-and-grammar"><span class="header-section-number">6.3.2</span> Syntax and Grammar</a></li>
+  <li><a href="#reasoning-chains" id="toc-reasoning-chains" class="nav-link" data-scroll-target="#reasoning-chains"><span class="header-section-number">6.3.3</span> Reasoning Chains</a></li>
+  <li><a href="#facts-and-world-knowledge" id="toc-facts-and-world-knowledge" class="nav-link" data-scroll-target="#facts-and-world-knowledge"><span class="header-section-number">6.3.4</span> Facts and World Knowledge</a></li>
+  </ul></li>
+  <li><a href="#scale-effects" id="toc-scale-effects" class="nav-link" data-scroll-target="#scale-effects"><span class="header-section-number">6.4</span> Scale Effects</a>
+  <ul class="collapse">
+  <li><a href="#scaling-laws" id="toc-scaling-laws" class="nav-link" data-scroll-target="#scaling-laws"><span class="header-section-number">6.4.1</span> Scaling Laws</a></li>
+  <li><a href="#emergent-abilities" id="toc-emergent-abilities" class="nav-link" data-scroll-target="#emergent-abilities"><span class="header-section-number">6.4.2</span> Emergent Abilities</a></li>
+  </ul></li>
+  <li><a href="#data-distribution-whats-in-and-whats-missing" id="toc-data-distribution-whats-in-and-whats-missing" class="nav-link" data-scroll-target="#data-distribution-whats-in-and-whats-missing"><span class="header-section-number">6.5</span> Data Distribution: What’s In and What’s Missing</a>
+  <ul class="collapse">
+  <li><a href="#what-the-data-contains" id="toc-what-the-data-contains" class="nav-link" data-scroll-target="#what-the-data-contains"><span class="header-section-number">6.5.1</span> What the Data Contains</a></li>
+  <li><a href="#what-the-data-misses" id="toc-what-the-data-misses" class="nav-link" data-scroll-target="#what-the-data-misses"><span class="header-section-number">6.5.2</span> What the Data Misses</a></li>
+  </ul></li>
+  <li><a href="#how-pretraining-imprints-linguistic-and-conceptual-structure" id="toc-how-pretraining-imprints-linguistic-and-conceptual-structure" class="nav-link" data-scroll-target="#how-pretraining-imprints-linguistic-and-conceptual-structure"><span class="header-section-number">6.6</span> How Pretraining Imprints Linguistic and Conceptual Structure</a>
+  <ul class="collapse">
+  <li><a href="#hierarchical-structure" id="toc-hierarchical-structure" class="nav-link" data-scroll-target="#hierarchical-structure"><span class="header-section-number">6.6.1</span> Hierarchical Structure</a></li>
+  <li><a href="#conceptual-geometry" id="toc-conceptual-geometry" class="nav-link" data-scroll-target="#conceptual-geometry"><span class="header-section-number">6.6.2</span> Conceptual Geometry</a></li>
+  </ul></li>
+  <li><a href="#why-the-model-reflects-its-training-data-not-the-world" id="toc-why-the-model-reflects-its-training-data-not-the-world" class="nav-link" data-scroll-target="#why-the-model-reflects-its-training-data-not-the-world"><span class="header-section-number">6.7</span> Why the Model Reflects Its Training Data, Not the World</a>
+  <ul class="collapse">
+  <li><a href="#frequency-bias" id="toc-frequency-bias" class="nav-link" data-scroll-target="#frequency-bias"><span class="header-section-number">6.7.1</span> Frequency Bias</a></li>
+  <li><a href="#missing-ground-truth" id="toc-missing-ground-truth" class="nav-link" data-scroll-target="#missing-ground-truth"><span class="header-section-number">6.7.2</span> Missing Ground Truth</a></li>
+  <li><a href="#temporal-lock-in" id="toc-temporal-lock-in" class="nav-link" data-scroll-target="#temporal-lock-in"><span class="header-section-number">6.7.3</span> Temporal Lock-in</a></li>
+  <li><a href="#the-map-is-not-the-territory" id="toc-the-map-is-not-the-territory" class="nav-link" data-scroll-target="#the-map-is-not-the-territory"><span class="header-section-number">6.7.4</span> The Map Is Not the Territory</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">6.8</span> Conclusion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-05.html">Part II — Training and Formation</a></li><li class="breadcrumb-item"><a href="./chapter-05.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Pretraining and Pattern Formation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Pretraining and Pattern Formation</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>“An LLM is a next-token prediction engine, and almost everything about its capabilities and limitations follows from that fact.”</p>
+</blockquote>
+<p>In the previous chapters, we built up the technical machinery of the Transformer architecture: attention mechanisms, positional encodings, residual streams, and the layer stack. But architecture is only half the story. A Transformer with random weights is just a meaningless function approximator — a complex but useless machine. What transforms it into a language model is training. And at the heart of that training is a deceptively simple objective: predict the next token.</p>
+<p>This chapter examines the pretraining process — the phase where the model learns from internet-scale data by repeatedly guessing the next token and adjusting its weights based on prediction errors. We’ll explore what this process actually teaches the model, what it means for a neural network to “learn,” and why the statistics of the training data shape everything the model becomes.</p>
+<section id="the-pretraining-objective" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="the-pretraining-objective"><span class="header-section-number">6.1</span> The Pretraining Objective</h2>
+<p>Pretraining is supervised learning, but with a twist: the labels are generated automatically from the data itself. This is called <strong>self-supervised learning</strong>. For any sequence of tokens, the model’s input is the first <span class="math inline">\(N\)</span> tokens, and the target is the <span class="math inline">\((N+1)\)</span>-th token. The model computes a probability distribution over all possible next tokens and is scored on how well that distribution matches the actual next token in the corpus.</p>
+<p>Formally, for a sequence of tokens <span class="math inline">\(x_1, x_2, \ldots, x_T\)</span>, the model maximizes the log-likelihood:</p>
+<p><span class="math display">\[\mathcal{L} = \sum_{t=1}^{T-1} \log P(x_{t+1} \mid x_1, x_2, \ldots, x_t; \theta)\]</span></p>
+<p>where <span class="math inline">\(\theta\)</span> represents all the model’s parameters (weights and biases). This is the <strong>causal language modeling objective</strong>: the model can only attend to past tokens, never future ones, enforced by the causal attention mask we discussed in Chapter 3.</p>
+<p>The scale of this task is staggering. A model like GPT-3 was trained on roughly 300 billion tokens. LLaMA-3 was trained on over 15 trillion tokens. At each training step, the model processes a batch of sequences (typically 1-4 million tokens total), computes the loss for every token position, and updates its weights. Over the course of training, the model will have processed trillions of prediction opportunities.</p>
+</section>
+<section id="what-learning-means-in-a-neural-network" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="what-learning-means-in-a-neural-network"><span class="header-section-number">6.2</span> What “Learning” Means in a Neural Network</h2>
+<p>To understand what pretraining does to a model, we need to be precise about what “learning” means in this context. Learning is <strong>weight adjustment driven by prediction error</strong>.</p>
+<p>Here’s the process at each step:</p>
+<ol type="1">
+<li><p><strong>Forward pass</strong>: The model takes a sequence of input tokens and produces a probability distribution for the next token at each position.</p></li>
+<li><p><strong>Loss computation</strong>: The cross-entropy loss compares the predicted distribution against the actual next token. A perfectly confident correct prediction yields near-zero loss; an incorrect or uncertain prediction yields high loss.</p></li>
+<li><p><strong>Backward pass</strong>: The gradient of the loss with respect to every parameter is computed via backpropagation. Each gradient tells us: “if this weight were slightly larger, would the loss go up or down?”</p></li>
+<li><p><strong>Weight update</strong>: Using an optimizer (typically AdamW), each weight is adjusted in the direction that reduces the loss. The step size is controlled by the learning rate.</p></li>
+</ol>
+<p>This is not learning in the human sense. The model does not form concepts, understand meanings, or build mental models. It adjusts numerical weights to minimize a mathematical function. The result is that the model becomes <strong>better at the narrow task of predicting the next token</strong> — nothing more, nothing less.</p>
+<section id="the-loss-landscape" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="the-loss-landscape"><span class="header-section-number">6.2.1</span> The Loss Landscape</h3>
+<p>Imagine a high-dimensional surface where each point represents a specific configuration of all model parameters, and the height at that point represents the total loss on the training data. Training is the process of moving downhill on this surface. With billions of parameters, this landscape is unfathomably complex — riddled with local minima, saddle points, and plateaus.</p>
+<p>Remarkably, stochastic gradient descent (with its minibatch noise and adaptive learning rates) navigates this landscape effectively. The model finds regions of parameter space where next-token prediction works well, not just on the training examples but on held-out validation data — a phenomenon we call <strong>generalization</strong>.</p>
+</section>
+</section>
+<section id="statistical-patterns-the-model-learns" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="statistical-patterns-the-model-learns"><span class="header-section-number">6.3</span> Statistical Patterns the Model Learns</h2>
+<p>Given that the model’s only goal is next-token prediction, what patterns does it actually extract from the data? The answer is: <strong>any statistical regularity that helps predict the next token</strong>. This turns out to be an enormous set of patterns, spanning multiple levels of linguistic and conceptual structure.</p>
+<section id="word-co-occurrence" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="word-co-occurrence"><span class="header-section-number">6.3.1</span> Word Co-occurrence</h3>
+<p>The most basic pattern is lexical: which words tend to appear together or in sequence. The model learns that “The capital of France is _____” is most likely followed by “Paris.” This looks like factual knowledge, but at the level of the model’s training signal, it is simply a strong statistical correlation between the sequence “The capital of France is” and the token “Paris.”</p>
+</section>
+<section id="syntax-and-grammar" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="syntax-and-grammar"><span class="header-section-number">6.3.2</span> Syntax and Grammar</h3>
+<p>The model learns grammatical structure because it is essential for prediction. To predict the next word correctly, the model must track subject-verb agreement, proper noun phrase boundaries, and clause structure. Consider:</p>
+<blockquote class="blockquote">
+<p>“The keys to the cabinet <strong>are</strong> on the counter.”</p>
+</blockquote>
+<p>The model must predict “are” (not “is”) because “keys” is the subject, even though “cabinet” intervenes. This requires the model to maintain dependency relationships across intervening words — something the attention mechanism is designed to handle.</p>
+</section>
+<section id="reasoning-chains" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3" class="anchored" data-anchor-id="reasoning-chains"><span class="header-section-number">6.3.3</span> Reasoning Chains</h3>
+<p>When the training data contains logical arguments, step-by-step solutions, or causal explanations, the model learns the statistical patterns of coherent reasoning. For example:</p>
+<blockquote class="blockquote">
+<p>“If all humans are mortal, and Socrates is human, then Socrates is _____.”</p>
+</blockquote>
+<p>The model learns that “mortal” follows this chain not because it understands logic, but because the pattern “if…then…” followed by a conclusion appears thousands of times in the training data.</p>
+</section>
+<section id="facts-and-world-knowledge" class="level3" data-number="6.3.4">
+<h3 data-number="6.3.4" class="anchored" data-anchor-id="facts-and-world-knowledge"><span class="header-section-number">6.3.4</span> Facts and World Knowledge</h3>
+<p>Named entities, dates, relationships, scientific facts — all are encoded as statistical patterns. The model learns that “Einstein” and “relativity” co-occur, that the height of Mount Everest is “8,848 meters” or “29,029 feet,” and that the Battle of Hastings occurred in “1066.” These are not retrieved from a database; they are patterns of token co-occurrence that the model has compressed into its weights.</p>
+</section>
+</section>
+<section id="scale-effects" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="scale-effects"><span class="header-section-number">6.4</span> Scale Effects</h2>
+<p>One of the most striking discoveries in LLM research is that <strong>scale changes behavior qualitatively, not just quantitatively</strong>. As models grow larger and are trained on more data, new capabilities emerge that were not present in smaller models. This is the phenomenon of <strong>emergence</strong>.</p>
+<section id="scaling-laws" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="scaling-laws"><span class="header-section-number">6.4.1</span> Scaling Laws</h3>
+<p>Kaplan et al.&nbsp;(2020) and later Hoffmann et al.&nbsp;(2022, Chinchilla scaling laws) showed that model performance follows predictable power-law relationships with three factors:</p>
+<ul>
+<li><strong>Model size</strong> (number of parameters)</li>
+<li><strong>Dataset size</strong> (number of training tokens)</li>
+<li><strong>Compute budget</strong> (total FLOPs)</li>
+</ul>
+<p>For optimal performance, these should be scaled together. The Chinchilla scaling law suggests that for a given compute budget, the model size and training data should be increased proportionally — roughly 20 tokens of training data per parameter.</p>
+</section>
+<section id="emergent-abilities" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="emergent-abilities"><span class="header-section-number">6.4.2</span> Emergent Abilities</h3>
+<p>As scale increases, models spontaneously develop capabilities that smaller models lack entirely:</p>
+<ul>
+<li><strong>Few-shot learning</strong>: The ability to perform a task given just a few examples in the prompt</li>
+<li><strong>Multi-step reasoning</strong>: The ability to chain together multiple logical steps</li>
+<li><strong>Code generation</strong>: Producing syntactically and semantically correct code</li>
+<li><strong>Translation</strong>: Performing well on language pairs that were not explicitly trained</li>
+</ul>
+<p>These abilities are not programmed; they emerge because the larger model has the representational capacity and data coverage to capture deeper statistical regularities. However, it is crucial to understand that <strong>emergence does not imply understanding</strong>. The model is still doing next-token prediction; it has simply gotten so good at it that it can leverage patterns across contexts in increasingly sophisticated ways.</p>
+</section>
+</section>
+<section id="data-distribution-whats-in-and-whats-missing" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="data-distribution-whats-in-and-whats-missing"><span class="header-section-number">6.5</span> Data Distribution: What’s In and What’s Missing</h2>
+<p>The training corpus is a critical determinant of model behavior. Most large language models are trained on a mixture of:</p>
+<ul>
+<li><strong>Web pages</strong>: CommonCrawl, filtered web text (the dominant source by volume)</li>
+<li><strong>Books</strong>: Fiction, nonfiction, textbooks</li>
+<li><strong>Academic papers</strong>: arXiv, PubMed, Semantic Scholar</li>
+<li><strong>Code</strong>: GitHub repositories</li>
+<li><strong>Social media</strong>: Reddit, forums, discussion platforms</li>
+<li><strong>Encyclopedic sources</strong>: Wikipedia</li>
+</ul>
+<section id="what-the-data-contains" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="what-the-data-contains"><span class="header-section-number">6.5.1</span> What the Data Contains</h3>
+<p>The training data contains an enormous range of human language: how-tos, arguments, poetry, recipes, documentation, gossip, technical manuals, philosophical treatises, and much more. This diversity is what enables the model to handle many different tasks and domains.</p>
+</section>
+<section id="what-the-data-misses" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="what-the-data-misses"><span class="header-section-number">6.5.2</span> What the Data Misses</h3>
+<p>Equally important is what the data does not contain:</p>
+<ul>
+<li><strong>Rare events</strong>: Low-probability events or niche knowledge are poorly represented</li>
+<li><strong>Private conversations</strong>: Most real dialogue is not on the public internet</li>
+<li><strong>Real-time information</strong>: Training data has a cutoff date; anything after is unknown to the model</li>
+<li><strong>Non-text modalities</strong>: Images, audio, video, and physical experience (unless explicitly included)</li>
+<li><strong>Ground truth verification</strong>: The internet contains errors, misinformation, and contradictions</li>
+<li><strong>Causal structure</strong>: The model sees text about cause and effect but never experiences causality directly</li>
+</ul>
+<p>The critical implication is that <strong>the model’s “knowledge” is bounded by the statistical properties of its training data</strong>. It knows what is common, well-documented, and frequently discussed on the internet. It does not know what is rare, private, or undocumented — no matter how important that knowledge might be.</p>
+</section>
+</section>
+<section id="how-pretraining-imprints-linguistic-and-conceptual-structure" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="how-pretraining-imprints-linguistic-and-conceptual-structure"><span class="header-section-number">6.6</span> How Pretraining Imprints Linguistic and Conceptual Structure</h2>
+<p>Through the pretraining process, the model’s hidden layers develop internal representations that correspond to linguistic and conceptual structures. These are not explicitly taught; they emerge because they are useful for next-token prediction.</p>
+<section id="hierarchical-structure" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="hierarchical-structure"><span class="header-section-number">6.6.1</span> Hierarchical Structure</h3>
+<p>The lower layers tend to encode surface-level features: token identity, word boundaries, part-of-speech information. Middle layers capture syntactic structure: phrase boundaries, dependency relationships. Higher layers represent semantic and conceptual content: topics, entities, abstract relationships.</p>
+<p>This hierarchy mirrors the linguistic hierarchy from morphology to syntax to semantics. But it is important to note that these representations are <strong>distributed and superpositional</strong> — each neuron participates in encoding many different concepts, and each concept is represented across many neurons.</p>
+</section>
+<section id="conceptual-geometry" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="conceptual-geometry"><span class="header-section-number">6.6.2</span> Conceptual Geometry</h3>
+<p>Researchers have found that certain conceptual relationships are encoded geometrically in the model’s representation space. For example:</p>
+<ul>
+<li><strong>Analogy vectors</strong>: The vector from “king” to “queen” is similar to the vector from “man” to “woman”</li>
+<li><strong>Country-capital relationships</strong>: Directions in embedding space correspond to semantic relationships</li>
+<li><strong>Sentiment and emotion</strong>: Valence and arousal dimensions emerge in the representation space</li>
+</ul>
+<p>These geometric regularities are not explicitly trained. They emerge because the statistical structure of language — the ways words relate to each other in text — can be efficiently captured by linear transformations in a high-dimensional space.</p>
+</section>
+</section>
+<section id="why-the-model-reflects-its-training-data-not-the-world" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="why-the-model-reflects-its-training-data-not-the-world"><span class="header-section-number">6.7</span> Why the Model Reflects Its Training Data, Not the World</h2>
+<p>This is perhaps the most important conceptual point in this chapter. A language model is a <strong>model of text</strong>, not a model of the world. Its knowledge is bounded by what was said in its training corpus, not by what is true in reality.</p>
+<section id="frequency-bias" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="frequency-bias"><span class="header-section-number">6.7.1</span> Frequency Bias</h3>
+<p>The model will be more confident about things that are frequently discussed in its training data, regardless of their truth. A common misconception stated a thousand times online will be predicted with higher probability than an obscure truth stated only once.</p>
+</section>
+<section id="missing-ground-truth" class="level3" data-number="6.7.2">
+<h3 data-number="6.7.2" class="anchored" data-anchor-id="missing-ground-truth"><span class="header-section-number">6.7.2</span> Missing Ground Truth</h3>
+<p>The model has no way to verify claims against reality. It cannot conduct experiments, make observations, or consult external sources (unless given tools to do so). Everything it “knows” is filtered through human language, with all its biases, errors, and contradictions.</p>
+</section>
+<section id="temporal-lock-in" class="level3" data-number="6.7.3">
+<h3 data-number="6.7.3" class="anchored" data-anchor-id="temporal-lock-in"><span class="header-section-number">6.7.3</span> Temporal Lock-in</h3>
+<p>The model’s knowledge is frozen at its training cutoff. It cannot know about events, discoveries, or changes that have occurred since. This is not a bug; it is a direct consequence of being trained on a static corpus.</p>
+</section>
+<section id="the-map-is-not-the-territory" class="level3" data-number="6.7.4">
+<h3 data-number="6.7.4" class="anchored" data-anchor-id="the-map-is-not-the-territory"><span class="header-section-number">6.7.4</span> The Map Is Not the Territory</h3>
+<p>Alfred Korzybski’s famous dictum applies directly to LLMs. The model’s internal representations form a map of the statistical territory of human language, not of the actual world. The map may be useful — indeed, it is remarkably useful for many tasks — but conflating the map with the territory leads to fundamental misunderstandings of what the model can and cannot do.</p>
+</section>
+</section>
+<section id="conclusion" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">6.8</span> Conclusion</h2>
+<p>Pretraining is the process by which a Transformer becomes a language model. Through the simple objective of next-token prediction on massive text corpora, the model develops a rich set of statistical patterns spanning lexical, syntactic, semantic, and conceptual levels. The scale of modern pretraining — trillions of tokens, billions of parameters — produces emergent capabilities that smaller models lack.</p>
+<p>But pretraining also imposes fundamental limitations. The model is a reflection of its training data, not of the world. It knows what is common in text, not what is true in reality. It learns statistical correlations, not causal understanding. These limitations are not incidental; they are inherent to the pretraining paradigm.</p>
+<p>In the next chapter, we will explore how the knowledge acquired during pretraining is stored and organized within the model’s parameters, and what this means for generalization, transfer learning, and the distinction between knowledge and memorization.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-04.html" class="pagination-link" aria-label="Chapter 4 — What LLMs Are Not">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — What LLMs Are Not</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-06.html" class="pagination-link" aria-label="Chapter 6 — Latent Knowledge and Generalization">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Latent Knowledge and Generalization</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; Chapter 16 — Inconsistency, Drift, and Capability Illusion – Volume I — Model Foundations</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-17.html" rel="next">
+<link href="./chapter-15.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-12.html">Part IV — Capabilities and Limits</a></li><li class="breadcrumb-item"><a href="./chapter-16.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Inconsistency, Drift, and Capability Illusion</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume I — Model Foundations</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — What an LLM Is</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Language Models as Predictive Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Tokens, Text, and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Probability, Generation, and Sampling Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — What LLMs Are Not</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Training and Formation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Pretraining and Pattern Formation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Latent Knowledge and Generalization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Post-Training and Alignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Instruction Following as Learned Behavior</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Context and Working State</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Context Sensitivity and Contamination</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Capabilities and Limits</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Language Understanding and Generation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Reasoning-Like Behavior</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Generalization, Transfer, and Interface Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Hallucination and Weak Grounding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Inconsistency, Drift, and Capability Illusion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Models as System Components</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — The Model Is Not the System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — From Model Capability to System Capability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-same-prompt-different-answers" id="toc-the-same-prompt-different-answers" class="nav-link active" data-scroll-target="#the-same-prompt-different-answers"><span class="header-section-number">17.1</span> The Same Prompt, Different Answers</a></li>
+  <li><a href="#the-mechanism-sampling-stochasticity-and-distributional-sensitivity" id="toc-the-mechanism-sampling-stochasticity-and-distributional-sensitivity" class="nav-link" data-scroll-target="#the-mechanism-sampling-stochasticity-and-distributional-sensitivity"><span class="header-section-number">17.2</span> The Mechanism: Sampling Stochasticity and Distributional Sensitivity</a></li>
+  <li><a href="#the-shape-of-inconsistency" id="toc-the-shape-of-inconsistency" class="nav-link" data-scroll-target="#the-shape-of-inconsistency"><span class="header-section-number">17.3</span> The Shape of Inconsistency</a></li>
+  <li><a href="#long-context-drift" id="toc-long-context-drift" class="nav-link" data-scroll-target="#long-context-drift"><span class="header-section-number">17.4</span> Long-Context Drift</a></li>
+  <li><a href="#capability-illusion" id="toc-capability-illusion" class="nav-link" data-scroll-target="#capability-illusion"><span class="header-section-number">17.5</span> Capability Illusion</a></li>
+  <li><a href="#the-evaluation-problem" id="toc-the-evaluation-problem" class="nav-link" data-scroll-target="#the-evaluation-problem"><span class="header-section-number">17.6</span> The Evaluation Problem</a></li>
+  <li><a href="#drift-across-model-versions" id="toc-drift-across-model-versions" class="nav-link" data-scroll-target="#drift-across-model-versions"><span class="header-section-number">17.7</span> Drift Across Model Versions</a></li>
+  <li><a href="#building-for-inconsistency" id="toc-building-for-inconsistency" class="nav-link" data-scroll-target="#building-for-inconsistency"><span class="header-section-number">17.8</span> Building for Inconsistency</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">17.9</span> Exercises</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-12.html">Part IV — Capabilities and Limits</a></li><li class="breadcrumb-item"><a href="./chapter-16.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Inconsistency, Drift, and Capability Illusion</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Inconsistency, Drift, and Capability Illusion</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-same-prompt-different-answers" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="the-same-prompt-different-answers"><span class="header-section-number">17.1</span> The Same Prompt, Different Answers</h2>
+<p>Ask an LLM the same question twice. You may get two different answers. This variability is not a sign that the model is confused; it is a direct consequence of the sampling mechanism at the heart of the architecture.</p>
+<p>Consider a simple prompt:</p>
+<blockquote class="blockquote">
+<p>“What is the recommended daily intake of vitamin C?”</p>
+</blockquote>
+<p>Run once: “The recommended daily intake of vitamin C for adults is 75–90 mg per day.”</p>
+<p>Run again: “The recommended daily intake of vitamin C varies by age and sex. For adult men, it’s 90 mg; for adult women, it’s 75 mg.”</p>
+<p>Both answers are correct. But now consider:</p>
+<blockquote class="blockquote">
+<p>“Who was the greatest American president?”</p>
+</blockquote>
+<p>Run once: “Abraham Lincoln, for his leadership during the Civil War and his role in ending slavery.”</p>
+<p>Run again: “George Washington, for establishing the foundations of American democracy.”</p>
+<p>The answers are not contradictory—both are defensible—but they are different. This is <em>inconsistency</em>: the model produces different outputs for the same input across different runs.</p>
+<p>In this chapter, we explore the mechanisms behind inconsistency, the phenomenon of long-context drift, the capability illusion that fluent output creates, and what these mean for building reliable systems.</p>
+</section>
+<section id="the-mechanism-sampling-stochasticity-and-distributional-sensitivity" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="the-mechanism-sampling-stochasticity-and-distributional-sensitivity"><span class="header-section-number">17.2</span> The Mechanism: Sampling Stochasticity and Distributional Sensitivity</h2>
+<p>Inconsistency arises from two sources:</p>
+<p><strong>Source 1: Sampling stochasticity.</strong> As we discussed in earlier chapters, LLMs generate text by sampling from a probability distribution. Most sampling strategies include an explicit randomness parameter (temperature). Even at temperature 0, which selects the most likely token deterministically, the output can vary if the model is run on different hardware or with different floating-point precision. At any nonzero temperature, the sampling process introduces genuine randomness: the model explores different branches of the probability tree on each run.</p>
+<p><strong>Source 2: Distributional sensitivity.</strong> The model’s output distribution is sensitive to the exact tokenization of the input, the order of information in the prompt, and subtle differences in phrasing. A space at the end of a prompt, a line break, or a slight rephrasing can shift the probability distribution enough to change the output. This sensitivity is not a bug; it is a consequence of the fact that the model operates on exact token sequences, not on semantic meanings. Two prompts that mean the same thing to a human may be completely different token sequences to the model.</p>
+<p>The combination of these two sources means that <em>the same semantic input can produce different semantic outputs</em> on different runs. This is fundamentally different from a traditional software system, where the same inputs always produce the same outputs (determinism). An LLM is inherently nondeterministic.</p>
+</section>
+<section id="the-shape-of-inconsistency" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="the-shape-of-inconsistency"><span class="header-section-number">17.3</span> The Shape of Inconsistency</h2>
+<p>Inconsistency manifests in several ways:</p>
+<p><strong>Factual inconsistency.</strong> The same question receives different factual answers across runs. This is most common for ambiguous or open-ended questions, but it can occur for factual questions as well, especially when the model’s confidence is low.</p>
+<blockquote class="blockquote">
+<p>“When was the first iPhone released?” Run 1: “2007” Run 2: “June 29, 2007” Run 3: “The original iPhone was announced in January 2007 and released in June 2007.”</p>
+</blockquote>
+<p>All three are correct, but they differ in precision. This type of inconsistency is usually harmless. More problematic is:</p>
+<blockquote class="blockquote">
+<p>“Who invented the telephone?” Run 1: “Alexander Graham Bell.” Run 2: “Antonio Meucci.” Run 3: “Elisha Gray.”</p>
+</blockquote>
+<p>This is a genuinely controversial historical question, and the model’s output reflects the distribution of claims in its training data.</p>
+<p><strong>Stylistic inconsistency.</strong> The model may adopt different tones, formats, or levels of formality across runs. For a single user interaction, this can be disorienting. If a chatbot responds in a friendly tone to one message and a formal tone to the next, the user perceives inconsistency.</p>
+<p><strong>Logical inconsistency.</strong> The model may contradict itself within a single response, or across responses in the same conversation. This occurs because the model has no global coherence mechanism; each token is predicted based on the immediate context, not on a long-range consistency constraint.</p>
+</section>
+<section id="long-context-drift" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="long-context-drift"><span class="header-section-number">17.4</span> Long-Context Drift</h2>
+<p>A particularly important form of inconsistency is <em>long-context drift</em>: the model’s performance degrades as the input context grows longer. This manifests in several ways:</p>
+<p><strong>Lost-in-the-middle effect.</strong> When processing long documents, models tend to perform best on information at the very beginning and very end of the context, and worst on information in the middle. This has been empirically documented across multiple model families. The mechanism is not fully understood, but it appears to relate to how attention patterns distribute across long sequences. Early and late tokens receive more attention, while middle tokens are relatively neglected.</p>
+<p><strong>Context saturation.</strong> As the context window fills with tokens, the model’s ability to attend to any specific piece of information diminishes. Each new token dilutes the signal-to-noise ratio. After several thousand tokens of conversation, the model may “forget” information provided at the start of the conversation, even though it is technically still within the context window.</p>
+<p><strong>Positional encoding degradation.</strong> Most models use positional encodings (rotary, sinusoidal, or learned) to represent token positions. These encodings have limited capacity to distinguish between positions at very long distances. As the sequence length approaches the model’s maximum context window, the positional signals become less discriminative, causing the model to lose track of which information appeared where.</p>
+<p>Long-context drift is a severe constraint on practical applications. A system that processes long documents, maintains extended conversations, or uses large retrieved-context blocks must be designed to work around this limitation. Strategies include chunking and summarizing, maintaining external state, and using retrieval to selectively surface relevant context rather than providing it all at once.</p>
+</section>
+<section id="capability-illusion" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="capability-illusion"><span class="header-section-number">17.5</span> Capability Illusion</h2>
+<p>Perhaps the most dangerous consequence of inconsistency is the <em>capability illusion</em>: fluent output is taken as evidence of reliable capability.</p>
+<p>Here is a thought experiment. You ask a model:</p>
+<blockquote class="blockquote">
+<p>“Explain the concept of recursion in programming.”</p>
+</blockquote>
+<p>It produces a clear, correct explanation with examples. You are impressed. You then ask:</p>
+<blockquote class="blockquote">
+<p>“Write a recursive function to compute the Fibonacci sequence.”</p>
+</blockquote>
+<p>It produces a correct implementation. You conclude: “This model understands recursion.”</p>
+<p>But the next day, you ask:</p>
+<blockquote class="blockquote">
+<p>“Write a recursive function to compute the nth term of the Tribonacci sequence.”</p>
+</blockquote>
+<p>And the model produces an incorrect implementation with an off-by-one error.</p>
+<p>What happened? The model did not “forget” how recursion works. It never had a <em>reliable</em> capability. It had a <em>statistical</em> capability: for patterns that were well-represented in its training data (Fibonacci recursion is a textbook example), it could produce correct output with high probability. For patterns that were less common (Tribonacci is less standard), the probability of correct output was lower.</p>
+<p>The capability illusion is the tendency of users, developers, and evaluators to generalize from a few successful examples to an assumption of general competence. This is a natural human cognitive bias—we do it with other humans all the time. But it is catastrophically misleading with LLMs.</p>
+<p>The model does not <em>have</em> capabilities in the human sense. It has <em>probabilistic output distributions</em> that, for certain inputs, produce outputs that look like the outputs of a competent system. The boundary between inputs where this works and where it fails is not visible to the user, and it is not always visible to the developer either.</p>
+</section>
+<section id="the-evaluation-problem" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="the-evaluation-problem"><span class="header-section-number">17.6</span> The Evaluation Problem</h2>
+<p>If the model’s output is inherently variable, how do we evaluate whether it is “good”? This is a deep and unsolved problem in LLM engineering.</p>
+<p><strong>Measuring capability vs.&nbsp;measuring output quality.</strong> A human’s capability is relatively stable: if you can solve one algebra problem, you can probably solve similar ones. With an LLM, the distinction between capability and a single output is critical. The model’s <em>capability</em> is a probability distribution over outputs; any single output is a sample from that distribution. Evaluating on a single sample confuses the sample with the distribution.</p>
+<p><strong>Benchmark limitations.</strong> Standard benchmarks present a fixed set of questions and compare the model’s output to a ground truth answer. But benchmarks have several well-known problems: - <em>Data contamination</em>: the benchmark questions may appear in the training data, inflating performance. - <em>Limited coverage</em>: benchmarks test a narrow slice of possible inputs. - <em>Single-sample evaluation</em>: most benchmarks use a single generation per question, ignoring the variability of the model’s outputs. - <em>Saturation</em>: state-of-the-art models now achieve near-perfect scores on many benchmarks, making them useless for discrimination.</p>
+<p><strong>Why benchmarks overstate real-world reliability.</strong> A model that scores 95% on a benchmark may produce confidently incorrect outputs on 20% of real-world queries, because the real-world distribution differs from the benchmark distribution. The benchmark provides an upper bound on performance under ideal conditions; the real-world performance is lower, often much lower.</p>
+<p>Better evaluation approaches include: <em>multiple-sample evaluation</em> (measuring the distribution of outputs, not a single sample), <em>adversarial evaluation</em> (actively searching for failure cases), and <em>human evaluation</em> (judging output quality in context). None of these is perfect, but all are better than relying on a single benchmark number.</p>
+</section>
+<section id="drift-across-model-versions" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="drift-across-model-versions"><span class="header-section-number">17.7</span> Drift Across Model Versions</h2>
+<p>Inconsistency is not limited to different runs of the same model. It also occurs across model versions. A model provider releases an update, and the behavior changes—sometimes in unexpected ways.</p>
+<p>This <em>model drift</em> (or <em>behavior drift</em>) is difficult to manage because: - <strong>Unannounced changes.</strong> Providers do not always document what changed. - <strong>Non-monotonic improvement.</strong> A model that becomes better at reasoning may become worse at creative writing, or vice versa. - <strong>Regression on edge cases.</strong> Fixing one type of error often introduces new errors in different scenarios. - <strong>Prompt sensitivity changes.</strong> A prompt that worked reliably on version 1 may produce different results on version 2, requiring prompt re-engineering.</p>
+<p>For teams building on LLMs, model drift is a constant operational challenge. It necessitates continuous monitoring, regression testing, and rapid adaptation.</p>
+</section>
+<section id="building-for-inconsistency" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="building-for-inconsistency"><span class="header-section-number">17.8</span> Building for Inconsistency</h2>
+<p>Given that inconsistency is inherent, how do we build reliable systems?</p>
+<p><strong>Defensive system design.</strong> Assume the model will be inconsistent and design for it. Key principles:</p>
+<ol type="1">
+<li><p><strong>Never rely on a single generation.</strong> For critical outputs, generate multiple samples and aggregate (e.g., majority vote, ensemble).</p></li>
+<li><p><strong>Validate outputs programmatically.</strong> If the model should produce structured output, parse it and check it against constraints before using it.</p></li>
+<li><p><strong>Use deterministic settings when possible.</strong> Set temperature to 0 for factual tasks, but be aware that even temperature 0 does not guarantee determinism across environments.</p></li>
+<li><p><strong>Test, test, test.</strong> Build a regression test suite of representative inputs and expected behaviors. Run it when you change models, update prompts, or modify system components.</p></li>
+<li><p><strong>Monitor in production.</strong> Track output distributions, user feedback, and failure rates. Detect drift quickly.</p></li>
+<li><p><strong>Provide fallbacks.</strong> When the model’s output fails validation or the user rejects it, have a fallback path: re-ask with different parameters, escalate to a human, or use a simpler rule-based system.</p></li>
+</ol>
+<p>Inconsistency is not a bug to be fixed. It is a property of the architecture that must be managed through system design. This insight leads directly to the central argument of the next chapter: the model alone is not a product.</p>
+</section>
+<section id="exercises" class="level2" data-number="17.9">
+<h2 data-number="17.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">17.9</span> Exercises</h2>
+<ol type="1">
+<li><p><strong>Inconsistency measurement.</strong> Ask an LLM the same factual question 20 times (same prompt, temperature = 0.7). How many different answers do you get? Classify the variation.</p></li>
+<li><p><strong>Long-context drift experiment.</strong> Provide a long document (4000+ tokens) and ask a question about information near the middle. Compare the model’s accuracy on middle versus beginning and end of the document.</p></li>
+<li><p><strong>Capability illusion audit.</strong> For a model you work with, identify three tasks where it performs well and three where it performs poorly. Is there a pattern that predicts which tasks will succeed?</p></li>
+<li><p><strong>Defensive system design.</strong> Given a system that uses an LLM to generate SQL queries from natural language, propose a design that handles inconsistency. What checks and fallbacks would you implement?</p></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-15.html" class="pagination-link" aria-label="Chapter 15 — Hallucination and Weak Grounding">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Hallucination and Weak Grounding</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-17.html" class="pagination-link" aria-label="Chapter 17 — The Model Is Not the System">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — The Model Is Not the System</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

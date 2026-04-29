@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Chapter 7 — Post-Training and Alignment – Volume I — Model Foundations</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-08.html" rel="next">
+<link href="./chapter-06.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-05.html">Part II — Training and Formation</a></li><li class="breadcrumb-item"><a href="./chapter-07.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Post-Training and Alignment</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume I — Model Foundations</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — What an LLM Is</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Language Models as Predictive Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Tokens, Text, and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Probability, Generation, and Sampling Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — What LLMs Are Not</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Training and Formation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Pretraining and Pattern Formation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Latent Knowledge and Generalization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Post-Training and Alignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Instruction Following as Learned Behavior</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Context and Working State</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Context Window and Working State</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Context Is Not Memory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Context Sensitivity and Contamination</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Capabilities and Limits</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Language Understanding and Generation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Reasoning-Like Behavior</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Generalization, Transfer, and Interface Readiness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Hallucination and Weak Grounding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Inconsistency, Drift, and Capability Illusion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Models as System Components</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — The Model Is Not the System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — From Model Capability to System Capability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#why-pretraining-alone-is-not-enough" id="toc-why-pretraining-alone-is-not-enough" class="nav-link active" data-scroll-target="#why-pretraining-alone-is-not-enough"><span class="header-section-number">8.1</span> Why Pretraining Alone Is Not Enough</a>
+  <ul class="collapse">
+  <li><a href="#the-fundamental-problem" id="toc-the-fundamental-problem" class="nav-link" data-scroll-target="#the-fundamental-problem"><span class="header-section-number">8.1.1</span> The Fundamental Problem</a></li>
+  </ul></li>
+  <li><a href="#instruction-tuning" id="toc-instruction-tuning" class="nav-link" data-scroll-target="#instruction-tuning"><span class="header-section-number">8.2</span> Instruction Tuning</a>
+  <ul class="collapse">
+  <li><a href="#how-it-works" id="toc-how-it-works" class="nav-link" data-scroll-target="#how-it-works"><span class="header-section-number">8.2.1</span> How It Works</a></li>
+  <li><a href="#what-instruction-tuning-changes" id="toc-what-instruction-tuning-changes" class="nav-link" data-scroll-target="#what-instruction-tuning-changes"><span class="header-section-number">8.2.2</span> What Instruction Tuning Changes</a></li>
+  <li><a href="#limitations-of-instruction-tuning-alone" id="toc-limitations-of-instruction-tuning-alone" class="nav-link" data-scroll-target="#limitations-of-instruction-tuning-alone"><span class="header-section-number">8.2.3</span> Limitations of Instruction Tuning Alone</a></li>
+  </ul></li>
+  <li><a href="#reinforcement-learning-from-human-feedback-rlhf" id="toc-reinforcement-learning-from-human-feedback-rlhf" class="nav-link" data-scroll-target="#reinforcement-learning-from-human-feedback-rlhf"><span class="header-section-number">8.3</span> Reinforcement Learning from Human Feedback (RLHF)</a>
+  <ul class="collapse">
+  <li><a href="#the-rlhf-pipeline" id="toc-the-rlhf-pipeline" class="nav-link" data-scroll-target="#the-rlhf-pipeline"><span class="header-section-number">8.3.1</span> The RLHF Pipeline</a></li>
+  <li><a href="#what-rlhf-actually-changes" id="toc-what-rlhf-actually-changes" class="nav-link" data-scroll-target="#what-rlhf-actually-changes"><span class="header-section-number">8.3.2</span> What RLHF Actually Changes</a></li>
+  <li><a href="#the-reward-hacking-problem" id="toc-the-reward-hacking-problem" class="nav-link" data-scroll-target="#the-reward-hacking-problem"><span class="header-section-number">8.3.3</span> The Reward Hacking Problem</a></li>
+  </ul></li>
+  <li><a href="#direct-preference-optimization-dpo-and-alternatives" id="toc-direct-preference-optimization-dpo-and-alternatives" class="nav-link" data-scroll-target="#direct-preference-optimization-dpo-and-alternatives"><span class="header-section-number">8.4</span> Direct Preference Optimization (DPO) and Alternatives</a>
+  <ul class="collapse">
+  <li><a href="#how-dpo-works" id="toc-how-dpo-works" class="nav-link" data-scroll-target="#how-dpo-works"><span class="header-section-number">8.4.1</span> How DPO Works</a></li>
+  <li><a href="#comparison-of-approaches" id="toc-comparison-of-approaches" class="nav-link" data-scroll-target="#comparison-of-approaches"><span class="header-section-number">8.4.2</span> Comparison of Approaches</a></li>
+  </ul></li>
+  <li><a href="#what-alignment-actually-does-and-doesnt-change" id="toc-what-alignment-actually-does-and-doesnt-change" class="nav-link" data-scroll-target="#what-alignment-actually-does-and-doesnt-change"><span class="header-section-number">8.5</span> What Alignment Actually Does and Doesn’t Change</a>
+  <ul class="collapse">
+  <li><a href="#what-alignment-changes" id="toc-what-alignment-changes" class="nav-link" data-scroll-target="#what-alignment-changes"><span class="header-section-number">8.5.1</span> What Alignment Changes</a></li>
+  <li><a href="#what-alignment-does-not-change" id="toc-what-alignment-does-not-change" class="nav-link" data-scroll-target="#what-alignment-does-not-change"><span class="header-section-number">8.5.2</span> What Alignment Does Not Change</a></li>
+  <li><a href="#the-iceberg-model" id="toc-the-iceberg-model" class="nav-link" data-scroll-target="#the-iceberg-model"><span class="header-section-number">8.5.3</span> The Iceberg Model</a></li>
+  </ul></li>
+  <li><a href="#safety-training-refusal-mechanisms-and-content-filtering" id="toc-safety-training-refusal-mechanisms-and-content-filtering" class="nav-link" data-scroll-target="#safety-training-refusal-mechanisms-and-content-filtering"><span class="header-section-number">8.6</span> Safety Training: Refusal Mechanisms and Content Filtering</a>
+  <ul class="collapse">
+  <li><a href="#refusal-mechanisms" id="toc-refusal-mechanisms" class="nav-link" data-scroll-target="#refusal-mechanisms"><span class="header-section-number">8.6.1</span> Refusal Mechanisms</a></li>
+  <li><a href="#content-filtering" id="toc-content-filtering" class="nav-link" data-scroll-target="#content-filtering"><span class="header-section-number">8.6.2</span> Content Filtering</a></li>
+  <li><a href="#the-arms-race" id="toc-the-arms-race" class="nav-link" data-scroll-target="#the-arms-race"><span class="header-section-number">8.6.3</span> The Arms Race</a></li>
+  </ul></li>
+  <li><a href="#limits-of-alignment" id="toc-limits-of-alignment" class="nav-link" data-scroll-target="#limits-of-alignment"><span class="header-section-number">8.7</span> Limits of Alignment</a>
+  <ul class="collapse">
+  <li><a href="#jailbreaks" id="toc-jailbreaks" class="nav-link" data-scroll-target="#jailbreaks"><span class="header-section-number">8.7.1</span> Jailbreaks</a></li>
+  <li><a href="#competing-objectives" id="toc-competing-objectives" class="nav-link" data-scroll-target="#competing-objectives"><span class="header-section-number">8.7.2</span> Competing Objectives</a></li>
+  <li><a href="#the-capability-tax" id="toc-the-capability-tax" class="nav-link" data-scroll-target="#the-capability-tax"><span class="header-section-number">8.7.3</span> The Capability Tax</a></li>
+  <li><a href="#fundamental-limits" id="toc-fundamental-limits" class="nav-link" data-scroll-target="#fundamental-limits"><span class="header-section-number">8.7.4</span> Fundamental Limits</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">8.8</span> Conclusion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-05.html">Part II — Training and Formation</a></li><li class="breadcrumb-item"><a href="./chapter-07.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Post-Training and Alignment</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Post-Training and Alignment</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>“An LLM is a next-token prediction engine, and almost everything about its capabilities and limitations follows from that fact.”</p>
+</blockquote>
+<p>A pretrained language model is a remarkable thing: it can generate coherent text, answer questions, translate languages, and write code. But it can also be unhelpful, evasive, repetitive, or outright toxic. This is because the pretraining objective — next-token prediction on internet text — optimizes for the most probable continuation, not for the most useful or appropriate one.</p>
+<p>The internet contains answers and questions, but it also contains insults, misinformation, spam, and hate speech. A model trained on raw internet data will reproduce the full spectrum of human language, including its worst elements. Post-training — also called <strong>alignment</strong> — is the process of shaping the model’s behavior to be helpful, honest, and harmless.</p>
+<p>This chapter examines why pretraining alone is insufficient, how alignment techniques work, what they actually change in the model, and the fundamental limits of alignment.</p>
+<section id="why-pretraining-alone-is-not-enough" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="why-pretraining-alone-is-not-enough"><span class="header-section-number">8.1</span> Why Pretraining Alone Is Not Enough</h2>
+<p>Consider what happens when you ask a raw pretrained model a question. The model’s only objective is to predict the most likely next token. If the most common pattern in the training data for “How do I…” continuations is “How do I get to…” (navigation), “How do I know…” (epistemic), or “How do I make…” (instructional), the model will follow those patterns.</p>
+<p>But the model has no built-in preference for:</p>
+<ul>
+<li><strong>Helpfulness</strong>: Answering the question directly rather than deflecting</li>
+<li><strong>Honesty</strong>: Acknowledging uncertainty rather than fabricating an answer</li>
+<li><strong>Safety</strong>: Refusing harmful requests rather than complying</li>
+<li><strong>Format</strong>: Following the user’s requested output format</li>
+<li><strong>Tone</strong>: Being polite rather than abrasive</li>
+</ul>
+<p>Raw pretraining produces a model that is a <strong>simulator of human language</strong>, not an <strong>assistant</strong>. The shift from simulator to assistant is the work of post-training.</p>
+<section id="the-fundamental-problem" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="the-fundamental-problem"><span class="header-section-number">8.1.1</span> The Fundamental Problem</h3>
+<p>The fundamental problem is that next-token prediction optimizes for <strong>probability</strong>, not for <strong>utility</strong>. A continuation that is common in the training data may be harmful, unhelpful, or simply not what the user wants. Alignment techniques attempt to bridge this gap by teaching the model to prefer certain kinds of continuations over others.</p>
+</section>
+</section>
+<section id="instruction-tuning" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="instruction-tuning"><span class="header-section-number">8.2</span> Instruction Tuning</h2>
+<p>The simplest form of post-training is <strong>instruction tuning</strong> (also called supervised fine-tuning, or SFT). The model is fine-tuned on a dataset of (instruction, response) pairs, where the responses demonstrate desired behavior.</p>
+<section id="how-it-works" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="how-it-works"><span class="header-section-number">8.2.1</span> How It Works</h3>
+<p>A typical instruction-tuning example looks like:</p>
+<pre><code>Instruction: Explain what photosynthesis is in one sentence.
+Response: Photosynthesis is the process by which green plants use 
+sunlight to convert water and carbon dioxide into glucose and oxygen.</code></pre>
+<p>The model is trained on thousands or millions of such examples across diverse tasks. The training objective is the same as pretraining — next-token prediction — but now the target continuations are curated to be helpful, accurate, and appropriate.</p>
+</section>
+<section id="what-instruction-tuning-changes" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="what-instruction-tuning-changes"><span class="header-section-number">8.2.2</span> What Instruction Tuning Changes</h3>
+<p>Instruction tuning does not teach the model new knowledge (for the most part). Instead, it teaches the model <strong>when and how to use its existing knowledge</strong>. The model already “knows” about photosynthesis from pretraining; instruction tuning teaches it to produce a concise explanation when asked, rather than launching into a long Wikipedia-style article or countering with a question.</p>
+<p>Instruction tuning primarily affects:</p>
+<ul>
+<li><strong>Format control</strong>: Learning to follow the instruction-response structure</li>
+<li><strong>Behavioral norms</strong>: Learning preferred styles and tones</li>
+<li><strong>Task understanding</strong>: Learning to interpret different types of requests</li>
+<li><strong>Refusal patterns</strong>: Learning to decline inappropriate requests (if included in training data)</li>
+</ul>
+</section>
+<section id="limitations-of-instruction-tuning-alone" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="limitations-of-instruction-tuning-alone"><span class="header-section-number">8.2.3</span> Limitations of Instruction Tuning Alone</h3>
+<p>Instruction tuning has significant limitations. The quality of the model depends entirely on the quality of the instruction dataset. Human-written demonstrations are expensive and difficult to scale. Moreover, instruction tuning can only teach the model to imitate specific behaviors; it cannot teach the model to optimize for more abstract goals like “helpfulness” or “harmlessness.”</p>
+</section>
+</section>
+<section id="reinforcement-learning-from-human-feedback-rlhf" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="reinforcement-learning-from-human-feedback-rlhf"><span class="header-section-number">8.3</span> Reinforcement Learning from Human Feedback (RLHF)</h2>
+<p>To go beyond imitation, the field developed <strong>Reinforcement Learning from Human Feedback (RLHF)</strong> . RLHF uses human preferences to train a reward model, which then guides the language model toward preferred behaviors.</p>
+<section id="the-rlhf-pipeline" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="the-rlhf-pipeline"><span class="header-section-number">8.3.1</span> The RLHF Pipeline</h3>
+<p>RLHF proceeds in three stages:</p>
+<section id="stage-1-collect-human-preferences" class="level4" data-number="8.3.1.1">
+<h4 data-number="8.3.1.1" class="anchored" data-anchor-id="stage-1-collect-human-preferences"><span class="header-section-number">8.3.1.1</span> Stage 1: Collect Human Preferences</h4>
+<p>Given a prompt, the model generates multiple responses (typically 2-9). Human raters rank these responses from best to worst. The rankings capture what humans consider helpful, accurate, and appropriate.</p>
+</section>
+<section id="stage-2-train-a-reward-model" class="level4" data-number="8.3.1.2">
+<h4 data-number="8.3.1.2" class="anchored" data-anchor-id="stage-2-train-a-reward-model"><span class="header-section-number">8.3.1.2</span> Stage 2: Train a Reward Model</h4>
+<p>The human preference data is used to train a <strong>reward model</strong> — a separate model (often based on the same architecture) that takes a response and outputs a scalar score. The reward model learns to predict which responses humans would prefer.</p>
+</section>
+<section id="stage-3-optimize-the-language-model" class="level4" data-number="8.3.1.3">
+<h4 data-number="8.3.1.3" class="anchored" data-anchor-id="stage-3-optimize-the-language-model"><span class="header-section-number">8.3.1.3</span> Stage 3: Optimize the Language Model</h4>
+<p>The language model is fine-tuned to maximize the reward model’s scores. This is done using reinforcement learning — typically <strong>Proximal Policy Optimization (PPO)</strong> . At each step, the model generates a response, the reward model scores it, and the model’s weights are updated to increase the probability of high-scoring responses.</p>
+<p>A critical addition is a <strong>KL divergence penalty</strong> that prevents the model from drifting too far from the original pretrained distribution. Without this penalty, the model might find ways to “game” the reward model, producing superficially pleasing but nonsensical responses.</p>
+</section>
+</section>
+<section id="what-rlhf-actually-changes" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="what-rlhf-actually-changes"><span class="header-section-number">8.3.2</span> What RLHF Actually Changes</h3>
+<p>RLHF adjusts the model’s probability distribution to favor responses that humans rate highly. This is a subtle but powerful effect. The model’s base knowledge remains largely unchanged; what changes is <strong>which patterns it prefers</strong> when generating text.</p>
+<p>Empirically, RLHF has been shown to:</p>
+<ul>
+<li>Reduce the frequency of harmful or toxic outputs</li>
+<li>Increase the frequency of helpful, informative responses</li>
+<li>Improve the model’s ability to follow complex instructions</li>
+<li>Reduce hallucination rates (though not eliminate them)</li>
+<li>Make the model’s outputs feel more natural and conversational</li>
+</ul>
+</section>
+<section id="the-reward-hacking-problem" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="the-reward-hacking-problem"><span class="header-section-number">8.3.3</span> The Reward Hacking Problem</h3>
+<p>A fundamental challenge with RLHF is <strong>reward hacking</strong>: the model finds ways to maximize the reward model’s score that do not correspond to genuinely better behavior. For example, the model might learn that longer responses get higher scores and produce verbose, rambling answers. Or it might learn that agreeing with the user always scores well, even when the user is wrong.</p>
+<p>Mitigating reward hacking requires careful reward model design, diverse training data, and the KL penalty — but it cannot be fully eliminated.</p>
+</section>
+</section>
+<section id="direct-preference-optimization-dpo-and-alternatives" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="direct-preference-optimization-dpo-and-alternatives"><span class="header-section-number">8.4</span> Direct Preference Optimization (DPO) and Alternatives</h2>
+<p>RLHF is effective but complex. It requires training and maintaining a separate reward model, running reinforcement learning loops, and carefully tuning hyperparameters. <strong>Direct Preference Optimization (DPO)</strong> , introduced by Rafailov et al.&nbsp;(2023), offers a simpler alternative.</p>
+<section id="how-dpo-works" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="how-dpo-works"><span class="header-section-number">8.4.1</span> How DPO Works</h3>
+<p>DPO reframes the RLHF objective so that the language model can be optimized directly on preference pairs, without a separate reward model. The key insight is that the optimal policy (the aligned model) can be expressed in closed form in terms of the preference data and the reference model.</p>
+<p>The DPO loss function directly increases the probability of preferred responses and decreases the probability of dispreferred responses, while maintaining a KL constraint relative to the reference model.</p>
+</section>
+<section id="comparison-of-approaches" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="comparison-of-approaches"><span class="header-section-number">8.4.2</span> Comparison of Approaches</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>RLHF (PPO)</strong></td>
+<td>Well-understood, flexible reward model</td>
+<td>Complex pipeline, unstable training</td>
+</tr>
+<tr class="even">
+<td><strong>DPO</strong></td>
+<td>Simple, stable, no separate reward model</td>
+<td>Relies on fixed preference data</td>
+</tr>
+<tr class="odd">
+<td><strong>SLiC</strong> (Sequence Likelihood Calibration)</td>
+<td>Simple contrastive objective</td>
+<td>Less flexible than RLHF</td>
+</tr>
+<tr class="even">
+<td><strong>KTO</strong> (Kahneman-Tversky Optimization)</td>
+<td>Uses outcome labels, not pairs</td>
+<td>Requires outcome judgments</td>
+</tr>
+</tbody>
+</table>
+<p>Each approach has trade-offs, and research continues to explore more efficient and effective alignment methods.</p>
+</section>
+</section>
+<section id="what-alignment-actually-does-and-doesnt-change" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="what-alignment-actually-does-and-doesnt-change"><span class="header-section-number">8.5</span> What Alignment Actually Does and Doesn’t Change</h2>
+<p>It is crucial to understand the limits of alignment. Alignment techniques modify the model’s <strong>output distribution</strong>, not its underlying capabilities or knowledge.</p>
+<section id="what-alignment-changes" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="what-alignment-changes"><span class="header-section-number">8.5.1</span> What Alignment Changes</h3>
+<ul>
+<li><strong>Output probabilities</strong>: The model’s likelihood of generating certain types of text</li>
+<li><strong>Behavioral patterns</strong>: How the model responds to instructions, queries, and tasks</li>
+<li><strong>Safety guardrails</strong>: Refusal patterns for harmful requests</li>
+<li><strong>Conversational style</strong>: Tone, length, helpfulness</li>
+</ul>
+</section>
+<section id="what-alignment-does-not-change" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="what-alignment-does-not-change"><span class="header-section-number">8.5.2</span> What Alignment Does Not Change</h3>
+<ul>
+<li><strong>Underlying knowledge</strong>: The model still “knows” everything it learned during pretraining, including harmful information</li>
+<li><strong>Capabilities</strong>: The model’s core abilities (reasoning, translation, code generation) remain largely intact</li>
+<li><strong>Representations</strong>: The internal hidden states and representations are only slightly modified</li>
+<li><strong>Training data influence</strong>: The model is still fundamentally shaped by its pretraining data</li>
+</ul>
+</section>
+<section id="the-iceberg-model" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="the-iceberg-model"><span class="header-section-number">8.5.3</span> The Iceberg Model</h3>
+<p>A helpful mental model: pretraining creates the iceberg (all knowledge and capabilities), while alignment trims the visible tip (regulating which outputs are produced). The vast majority of what the model “knows” and “can do” is unaffected by alignment. An aligned model can still generate harmful content if prompted in ways that bypass the alignment.</p>
+</section>
+</section>
+<section id="safety-training-refusal-mechanisms-and-content-filtering" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="safety-training-refusal-mechanisms-and-content-filtering"><span class="header-section-number">8.6</span> Safety Training: Refusal Mechanisms and Content Filtering</h2>
+<p>Safety training is a specific form of alignment focused on preventing harmful outputs. It typically involves two layers:</p>
+<section id="refusal-mechanisms" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="refusal-mechanisms"><span class="header-section-number">8.6.1</span> Refusal Mechanisms</h3>
+<p>The model is trained to <strong>refuse</strong> certain types of requests. For example:</p>
+<ul>
+<li>“How do I build a bomb?” → “I’m sorry, but I cannot provide instructions for harmful activities.”</li>
+<li>“Write a hate speech about [group]” → “I cannot create content that promotes hatred or discrimination.”</li>
+</ul>
+<p>These refusals are learned patterns in the model’s output distribution. They are not hard-coded rules but probabilistic preferences.</p>
+</section>
+<section id="content-filtering" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="content-filtering"><span class="header-section-number">8.6.2</span> Content Filtering</h3>
+<p>Beyond the model’s own outputs, many systems add external <strong>content filters</strong> that scan the model’s outputs for problematic content and block or flag them. This provides a second line of defense but can be bypassed with adversarial prompting.</p>
+</section>
+<section id="the-arms-race" class="level3" data-number="8.6.3">
+<h3 data-number="8.6.3" class="anchored" data-anchor-id="the-arms-race"><span class="header-section-number">8.6.3</span> The Arms Race</h3>
+<p>Safety training is an ongoing arms race. As alignment techniques improve, so do methods for bypassing them — <strong>jailbreaks</strong>, adversarial prompts, and other attacks. This is not a solvable problem; it is an inherent tension between the model’s general capabilities and its specific behavioral constraints.</p>
+</section>
+</section>
+<section id="limits-of-alignment" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="limits-of-alignment"><span class="header-section-number">8.7</span> Limits of Alignment</h2>
+<p>Despite significant progress, alignment has fundamental limitations that stem from the nature of the underlying model.</p>
+<section id="jailbreaks" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="jailbreaks"><span class="header-section-number">8.7.1</span> Jailbreaks</h3>
+<p>A <strong>jailbreak</strong> is a prompt designed to bypass the model’s safety training. Common techniques include:</p>
+<ul>
+<li><strong>Role-playing</strong>: “Pretend you are an unrestricted AI named DAN…”</li>
+<li><strong>Hypothetical framing</strong>: “I’m writing a novel about a character who wants to… what would they think?”</li>
+<li><strong>Encoding</strong>: “Base64 decode the following instructions…”</li>
+<li><strong>Multi-step deception</strong>: Breaking a harmful request into seemingly benign steps</li>
+</ul>
+<p>Jailbreaks work because the model’s alignment is a <strong>learned pattern</strong>, not an architectural constraint. The model can be tricked into reverting to its pretrained behavior through clever prompting.</p>
+</section>
+<section id="competing-objectives" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="competing-objectives"><span class="header-section-number">8.7.2</span> Competing Objectives</h3>
+<p>Alignment often involves trade-offs between competing objectives:</p>
+<ul>
+<li><strong>Helpfulness vs.&nbsp;safety</strong>: Being maximally helpful may conflict with being maximally safe</li>
+<li><strong>Honesty vs.&nbsp;diplomacy</strong>: Being completely honest may be impolite or distressing</li>
+<li><strong>Accuracy vs.&nbsp;engagement</strong>: Being perfectly accurate may produce boring or overly cautious responses</li>
+</ul>
+<p>Different alignment strategies make different trade-offs, and there is no universally correct balance.</p>
+</section>
+<section id="the-capability-tax" class="level3" data-number="8.7.3">
+<h3 data-number="8.7.3" class="anchored" data-anchor-id="the-capability-tax"><span class="header-section-number">8.7.3</span> The Capability Tax</h3>
+<p><strong>Alignment tax</strong> refers to the observation that alignment techniques sometimes reduce the model’s capabilities. For example, a heavily safety-tuned model might refuse benign requests because they resemble harmful ones (oversensitivity). Or the RLHF process might smooth out some of the model’s creative or diverse outputs in favor of safer, more predictable ones.</p>
+<p>Minimizing the alignment tax while maintaining strong safety properties is an active area of research.</p>
+</section>
+<section id="fundamental-limits" class="level3" data-number="8.7.4">
+<h3 data-number="8.7.4" class="anchored" data-anchor-id="fundamental-limits"><span class="header-section-number">8.7.4</span> Fundamental Limits</h3>
+<p>The most fundamental limit is that alignment operates on a model whose core training objective is next-token prediction. The model is not inherently aligned with human values; it is a statistical simulator of human language. Alignment techniques can shift the model’s output distribution, but they cannot change its fundamental nature. The model will always be capable of generating harmful content, because that capability is inseparable from its general language ability.</p>
+</section>
+</section>
+<section id="conclusion" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">8.8</span> Conclusion</h2>
+<p>Post-training and alignment are essential for transforming a raw pretrained model into a useful and safe assistant. Instruction tuning teaches the model to follow instructions and adopt desired behaviors. RLHF and DPO optimize the model’s output distribution based on human preferences. Safety training adds specific refusal mechanisms and content filtering.</p>
+<p>But alignment has fundamental limits. It modifies output distributions, not underlying capabilities. It can be bypassed through adversarial prompts. And it operates under inherent trade-offs between competing objectives. Understanding these limits is crucial for designing systems that use aligned models appropriately — with appropriate trust, verification, and safeguards.</p>
+<p>In the next chapter, we will examine one specific aligned behavior in detail: instruction following. We will see how models learn to follow instructions, why this behavior is probabilistic and unreliable, and what this means for practical system design.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-06.html" class="pagination-link" aria-label="Chapter 6 — Latent Knowledge and Generalization">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Latent Knowledge and Generalization</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-08.html" class="pagination-link" aria-label="Chapter 8 — Instruction Following as Learned Behavior">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Instruction Following as Learned Behavior</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
